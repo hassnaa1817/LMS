@@ -1,4 +1,6 @@
-const API_BASE = (import.meta.env.VITE_API_URL || "http://localhost:5000").replace(/\/$/, "");
+// Use same-origin /api paths in development; Vite proxies them to Express.
+// A separately hosted frontend can set VITE_API_URL to its API origin.
+const API_BASE = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
 const SESSION_KEY = "lms-auth-session";
 
 export function getSession() {
@@ -32,8 +34,10 @@ async function request(path, options = {}, retry = true) {
   let response;
   try {
     response = await fetch(`${API_BASE}${path}`, { ...options, headers });
-  } catch {
-    throw new Error("The library API could not be reached. Check that the backend is running.");
+  } catch (cause) {
+    if (cause?.name === "AbortError") throw new Error(`The request to ${path} was cancelled or timed out.`);
+    if (API_BASE) throw new Error(`The configured API origin ${API_BASE} could not be reached. Check that Express is running and that CLIENT_ORIGIN allows this frontend.`);
+    throw new Error(`The Vite development server at ${window.location.origin} could not be reached. Restart both apps with npm run dev:all.`);
   }
   if (response.status === 401 && retry && current?.value?.refresh_token && path !== "/api/auth/login") {
     const refreshed = await fetch(`${API_BASE}/api/auth/refresh`, {
@@ -47,13 +51,28 @@ async function request(path, options = {}, retry = true) {
     }
     clearSession();
   }
-  const data = response.status === 204 ? null : await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data?.error || data?.message || `Request failed (${response.status}).`);
+  let data = null;
+  let responseText = "";
+  if (response.status !== 204) {
+    const contentType = response.headers.get("content-type") || "";
+    if (contentType.includes("json")) data = await response.json().catch(() => ({}));
+    else responseText = await response.text().catch(() => "");
+  }
+  if (!response.ok) {
+    if (/econnrefused|econnreset|enotfound|connect to .* failed/i.test(responseText)) {
+      throw new Error("The Express backend is unavailable at 127.0.0.1:5000. Start it together with Vite using npm run dev:all.");
+    }
+    if (/proxy error|error occurred while trying to proxy/i.test(responseText)) {
+      throw new Error("Vite failed to proxy this request. Check the /api proxy target in vite.config.js (http://127.0.0.1:5000), then restart Vite.");
+    }
+    throw new Error(data?.error || data?.message || `The backend API returned HTTP ${response.status}${response.statusText ? ` (${response.statusText})` : ""}.`);
+  }
   return data;
 }
 
 export const api = {
   request,
+  health: () => request("/api/health", {}, false),
   login: async (email, password, remember) => {
     const session = await request("/api/auth/login", { method: "POST", body: JSON.stringify({ email, password }) }, false);
     saveSession(session, remember);

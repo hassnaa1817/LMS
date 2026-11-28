@@ -97,6 +97,20 @@ export function AdminProvider({ children }) {
     try { await api.deleteBook(id); await reload(admin); return { ok: true }; }
     catch (deleteError) { return { ok: false, message: deleteError.message }; }
   }
+  async function saveCategory(category) {
+    try {
+      await api.saveCategory({
+        ...(category.id ? { id: category.id } : {}),
+        name: category.name.trim(), description: category.description?.trim() || null,
+      });
+      await reload(admin);
+      return { ok: true };
+    } catch (saveError) { return { ok: false, message: saveError.message }; }
+  }
+  async function deleteCategory(id) {
+    try { await api.deleteCategory(id); await reload(admin); return { ok: true }; }
+    catch (deleteError) { return { ok: false, message: deleteError.message }; }
+  }
   async function saveMember(member) {
     if (!member.id) return { ok: false, message: "New accounts must be registered through the member sign-up flow so Supabase Auth can create their login." };
     try {
@@ -122,7 +136,8 @@ export function AdminProvider({ children }) {
     admin, books, categories, members, loans, fines, activeLoans, loading, error,
     finePerDay: 0, signInAdmin, signOutAdmin, adoptAuthUser, updateAdmin,
     changeAdminPassword, availableCopies, saveBook, deleteBook, saveMember,
-    toggleMemberStatus, deleteMember, markReturned, reload: () => reload(admin),
+    saveCategory, deleteCategory, toggleMemberStatus, deleteMember, markReturned,
+    reload: () => reload(admin),
   };
   return <AdminContext.Provider value={value}>{children}</AdminContext.Provider>;
 }

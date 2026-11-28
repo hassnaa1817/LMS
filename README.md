@@ -22,21 +22,20 @@ erDiagram
 
 Copy `backend/.env.example` to `backend/.env` if needed. Configure `DATABASE_URL`, `SUPABASE_URL`, and `SUPABASE_ANON_KEY` there. `SUPABASE_ANON_KEY` is the project's public anon/publishable key used by the backend to verify Auth sessions; never use a service role key in the frontend. `DATABASE_URL` stays server-side.
 
-Start the backend:
+Install dependencies when setting up a fresh checkout or after dependency changes:
 
 ```powershell
-cd "D:\@Kuliah\S1\Information Technology\Semester 4\SE\LMS\backend"
-npm run dev
+npm install
+npm install --prefix backend
 ```
 
-Start the frontend in another terminal:
+Start the backend and frontend together from the project root:
 
 ```powershell
-cd "D:\@Kuliah\S1\Information Technology\Semester 4\SE\LMS"
-npm run dev
+npm run dev:all
 ```
 
-The frontend uses `http://localhost:5000` by default. To change it, set the public `VITE_API_URL` variable. Create member accounts from the registration page. Staff roles must be assigned to the Auth-linked profile by an administrator; public registration always creates the `member` role.
+The command starts Express on port 5000 and Vite on port 5173. In development, the frontend uses relative `/api` URLs and Vite proxies them to `http://127.0.0.1:5000`, keeping browser requests same-origin. Stop any existing dev server terminals before running it. If deploying the frontend separately, set the public `VITE_API_URL` variable to the API origin and configure the backend `CLIENT_ORIGIN` to match. Create member accounts from the registration page. Staff roles must be assigned to the Auth-linked profile by an administrator; public registration always creates the `member` role.
 
 ## Connected features
 
