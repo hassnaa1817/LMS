@@ -35,7 +35,11 @@ Start the backend and frontend together from the project root:
 npm run dev:all
 ```
 
+<<<<<<< HEAD
+In development, Vite proxies `/api` requests to `http://127.0.0.1:5000`, keeping browser requests same-origin and avoiding CORS and localhost address-family issues. If deploying the frontend separately, set the public `VITE_API_URL` variable to the API origin and configure the backend `CLIENT_ORIGIN` to match. Create member accounts from the registration page. Staff roles must be assigned to the Auth-linked profile by an administrator; public registration always creates the `member` role.
+=======
 The command starts Express on port 5000 and Vite on port 5173. In development, the frontend uses relative `/api` URLs and Vite proxies them to `http://127.0.0.1:5000`, keeping browser requests same-origin. Stop any existing dev server terminals before running it. If deploying the frontend separately, set the public `VITE_API_URL` variable to the API origin and configure the backend `CLIENT_ORIGIN` to match. Create member accounts from the registration page. Staff roles must be assigned to the Auth-linked profile by an administrator; public registration always creates the `member` role.
+>>>>>>> main
 
 ## Connected features
 

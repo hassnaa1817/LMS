@@ -1,5 +1,10 @@
+<<<<<<< HEAD
+// In local development, route /api through Vite's proxy. This avoids browser
+// CORS and localhost IPv4/IPv6 differences. Deployments can set VITE_API_URL.
+=======
 // Use same-origin /api paths in development; Vite proxies them to Express.
 // A separately hosted frontend can set VITE_API_URL to its API origin.
+>>>>>>> main
 const API_BASE = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
 const SESSION_KEY = "lms-auth-session";
 
@@ -35,9 +40,15 @@ async function request(path, options = {}, retry = true) {
   try {
     response = await fetch(`${API_BASE}${path}`, { ...options, headers });
   } catch (cause) {
+<<<<<<< HEAD
+    const destination = API_BASE || `${window.location.origin}/api (Vite proxy to 127.0.0.1:5000)`;
+    console.error("LMS API network request failed:", cause);
+    throw new Error(`Could not reach the LMS API at ${destination}. Confirm that Express is listening on port 5000 and that Vite is running with its API proxy.`);
+=======
     if (cause?.name === "AbortError") throw new Error(`The request to ${path} was cancelled or timed out.`);
     if (API_BASE) throw new Error(`The configured API origin ${API_BASE} could not be reached. Check that Express is running and that CLIENT_ORIGIN allows this frontend.`);
     throw new Error(`The Vite development server at ${window.location.origin} could not be reached. Restart both apps with npm run dev:all.`);
+>>>>>>> main
   }
   if (response.status === 401 && retry && current?.value?.refresh_token && path !== "/api/auth/login") {
     const refreshed = await fetch(`${API_BASE}/api/auth/refresh`, {

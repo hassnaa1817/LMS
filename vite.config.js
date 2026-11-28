@@ -5,8 +5,11 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react()],
   server: {
+<<<<<<< HEAD
+=======
     port: 5173,
     strictPort: true,
+>>>>>>> main
     proxy: {
       '/api': {
         target: 'http://127.0.0.1:5000',
