@@ -8,7 +8,7 @@ import { formatDate } from "../../utils/date";
 
 function AdminMemberDetails() {
   const { memberId } = useParams();
-  const { members, loans, activeLoans, toggleMemberStatus, saveMember } = useAdmin();
+  const { members, loans, activeLoans, saveMember } = useAdmin();
   const [editing, setEditing] = useState(false);
   const [saved, setSaved] = useState(false);
   const member = members.find((item) => item.id === memberId);
@@ -31,8 +31,8 @@ function AdminMemberDetails() {
     );
   }
 
-  function saveChanges(updatedMember) {
-    const result = saveMember(updatedMember);
+  async function saveChanges(updatedMember) {
+    const result = await saveMember(updatedMember);
     if (result?.ok === false) return result;
     setEditing(false);
     setSaved(true);
@@ -48,7 +48,7 @@ function AdminMemberDetails() {
         title="Member details"
         action={
           <div className="admin-action-group">
-            <button className="admin-button admin-button--outline" onClick={() => toggleMemberStatus(member.id)} type="button"><Icon name="shield" size={15} /> {member.status === "Active" ? "Suspend account" : "Activate account"}</button>
+            <span className="admin-button admin-button--outline" title="Account suspension is not part of the current profile schema"><Icon name="shield" size={15} /> {member.status}</span>
             <button className="admin-button admin-button--primary" onClick={() => setEditing(true)} type="button"><Icon name="edit" size={15} /> Edit profile</button>
           </div>
         }
@@ -64,7 +64,7 @@ function AdminMemberDetails() {
         </div>
         <div className="admin-member-profile__contact">
           <span><Icon name="mail" size={15} /> {member.email}</span>
-          <span><Icon name="user" size={15} /> {member.department}</span>
+          <span><Icon name="user" size={15} /> {member.department || "Department not recorded"}</span>
           <span><Icon name="activity" size={15} /> {member.phone || "Phone not provided"}</span>
         </div>
       </section>

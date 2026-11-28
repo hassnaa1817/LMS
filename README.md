@@ -1,16 +1,56 @@
-# React + Vite
+# Library Management System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The existing React UI now reads and writes library data through the Express API. Login and registration go through Supabase Auth using backend-only `SUPABASE_URL` and `SUPABASE_ANON_KEY` settings. The PostgreSQL connection string remains in `backend/.env`; no database credentials are put in Vite code.
 
-Currently, two official plugins are available:
+## Database schema
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The existing Supabase migration is [`supabase/migrations/001_initial_lms_schema.sql`](supabase/migrations/001_initial_lms_schema.sql). It defines profiles, categories, books, physical book copies, borrowings, borrowing items, and fines, with RLS policies and indexes. This integration does not recreate the schema.
 
-## React Compiler
+```mermaid
+erDiagram
+  auth_users ||--|| profiles : "id"
+  categories ||--o{ books : contains
+  books ||--o{ book_copies : owns
+  profiles ||--o{ borrowings : makes
+  borrowings ||--|{ borrowing_items : contains
+  book_copies ||--o{ borrowing_items : history
+  borrowings ||--o{ fines : incurs
+  profiles ||--o{ fines : owes
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Configure and run
 
-## Expanding the ESLint configuration
+Copy `backend/.env.example` to `backend/.env` if needed. Configure `DATABASE_URL`, `SUPABASE_URL`, and `SUPABASE_ANON_KEY` there. `SUPABASE_ANON_KEY` is the project's public anon/publishable key used by the backend to verify Auth sessions; never use a service role key in the frontend. `DATABASE_URL` stays server-side.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Start the backend:
+
+```powershell
+cd "D:\@Kuliah\S1\Information Technology\Semester 4\SE\LMS\backend"
+npm run dev
+```
+
+Start the frontend in another terminal:
+
+```powershell
+cd "D:\@Kuliah\S1\Information Technology\Semester 4\SE\LMS"
+npm run dev
+```
+
+The frontend uses `http://localhost:5000` by default. To change it, set the public `VITE_API_URL` variable. Create member accounts from the registration page. Staff roles must be assigned to the Auth-linked profile by an administrator; public registration always creates the `member` role.
+
+## Connected features
+
+- Member sign-in/registration, catalog browsing, book details, checkout, returns, borrowing history, profile name, and fines use live API data.
+- Admin dashboard, books and inventory, member directory, borrowing history, returns, reports, and profile name use live API data.
+- Book creation and copy-count updates run through database transactions. Checkout locks the selected copy; member checkout is capped at two active records. Return updates the borrowing and copy and creates a fine only when `FINE_PER_DAY` is configured above zero.
+- The categories screen reads live category rows. Category create/update/delete routes exist, though the current screen is read-only.
+
+The current schema has no member department, suspension state, avatar, or account deletion workflow. The UI therefore does not claim to persist those fields. Creating member logins remains part of public registration; the admin form cannot provision another Auth account. Admin password changes are not implemented in the API.
+
+## Check connectivity
+
+```powershell
+Invoke-RestMethod http://localhost:5000/api/db-test
+```
+
+The response includes `success` and `server_time` when PostgreSQL is reachable. Authenticated API requests use Supabase access tokens; the frontend manages these sessions and sends the token automatically.

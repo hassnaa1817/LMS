@@ -15,7 +15,7 @@ import { useAdmin } from "../../context/useAdmin";
 const PAGE_SIZE = 7;
 
 function ManageBooks() {
-  const { books, activeLoans, availableCopies, saveBook, deleteBook } = useAdmin();
+  const { books, categories, activeLoans, availableCopies, saveBook, deleteBook } = useAdmin();
   const [searchParams, setSearchParams] = useSearchParams();
   const [category, setCategory] = useState("All categories");
   const [availability, setAvailability] = useState(
@@ -27,9 +27,9 @@ function ManageBooks() {
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [feedback, setFeedback] = useState("");
   const query = searchParams.get("search") ?? "";
-  const categories = useMemo(
-    () => ["All categories", ...new Set(books.map((book) => book.category))],
-    [books],
+  const categoryNames = useMemo(
+    () => ["All categories", ...categories.map((categoryItem) => categoryItem.name)],
+    [categories],
   );
 
   const visibleBooks = useMemo(() => {
@@ -83,16 +83,16 @@ function ManageBooks() {
     }
   }
 
-  function submitBook(book) {
-    const result = saveBook(book);
+  async function submitBook(book) {
+    const result = await saveBook(book);
     if (!result.ok) return result;
     setFeedback(book.id ? "Book details updated." : "New title added to the collection.");
     closeForm();
     return result;
   }
 
-  function confirmDelete() {
-    const result = deleteBook(deleteTarget.id);
+  async function confirmDelete() {
+    const result = await deleteBook(deleteTarget.id);
     if (!result.ok) {
       setFeedback(result.message);
     } else {
@@ -155,7 +155,7 @@ function ManageBooks() {
             <Icon name="filter" size={15} />
             <span className="visually-hidden">Filter by category</span>
             <select onChange={(event) => { setCategory(event.target.value); setPage(1); }} value={category}>
-              {categories.map((item) => <option key={item}>{item}</option>)}
+              {categoryNames.map((item) => <option key={item}>{item}</option>)}
             </select>
           </label>
           <label className="admin-filter-select">
@@ -233,6 +233,7 @@ function ManageBooks() {
       {formOpen && (
         <AdminBookForm
           book={formBook?.id ? formBook : undefined}
+          categories={categories}
           onClose={closeForm}
           onSave={submitBook}
         />

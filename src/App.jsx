@@ -9,6 +9,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import ManageBooks from "./pages/admin/ManageBooks";
+import ManageCategories from "./pages/admin/ManageCategories";
 import AdminBookDetails from "./pages/admin/AdminBookDetails";
 import ManageMembers from "./pages/admin/ManageMembers";
 import AdminMemberDetails from "./pages/admin/AdminMemberDetails";
@@ -29,9 +30,11 @@ import "./App.css";
 import "./admin.css";
 
 function RequireMember() {
-  const { user } = useLibrary();
+  const { user, loading } = useLibrary();
   const { admin } = useAdmin();
   const location = useLocation();
+
+  if (loading && !user && !admin) return <p role="status">Checking your session…</p>;
 
   if (admin) {
     return <Navigate replace to="/admin" />;
@@ -46,6 +49,9 @@ function RequireAdmin() {
   const { admin } = useAdmin();
   const { user } = useLibrary();
   const location = useLocation();
+  const { loading } = useLibrary();
+
+  if (loading && !admin && !user) return <p role="status">Checking your session…</p>;
 
   if (!admin && user) {
     return <Navigate replace to="/dashboard" />;
@@ -66,6 +72,7 @@ function AppRoutes() {
         <Route element={<AdminLayout />}>
           <Route element={<AdminDashboard />} index />
           <Route element={<ManageBooks />} path="books" />
+          <Route element={<ManageCategories />} path="categories" />
           <Route element={<AdminBookDetails />} path="books/:bookId" />
           <Route element={<ManageMembers />} path="members" />
           <Route element={<AdminMemberDetails />} path="members/:memberId" />

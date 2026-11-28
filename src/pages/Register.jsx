@@ -21,7 +21,7 @@ function Register() {
     setError("");
   }
 
-  function submit(event) {
+  async function submit(event) {
     event.preventDefault();
     if (form.password.length < 8) {
       setError("Choose a password with at least 8 characters.");
@@ -31,7 +31,7 @@ function Register() {
       setError("Your passwords do not match. Please try again.");
       return;
     }
-    const result = registerAccount(form);
+    const result = await registerAccount(form);
     if (!result.ok) {
       setError(result.message);
       return;
@@ -92,8 +92,8 @@ function Register() {
               </span>
               <h2>You’re on the list.</h2>
               <p>
-                Your member account for <strong>{form.email}</strong> is ready.
-                Sign in to explore the library.
+                Your member registration for <strong>{form.email}</strong> was submitted.
+                If email confirmation is enabled, confirm your address before signing in.
               </p>
               <Link className="button button--primary button--wide" to="/login">
                 Continue to sign in <Icon name="chevron" size={16} />

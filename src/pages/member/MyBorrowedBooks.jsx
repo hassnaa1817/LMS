@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import BookCover from "../../components/BookCover";
 import Icon from "../../components/Icon";
 import { useLibrary } from "../../context/useLibrary";
-import { books } from "../../data/books";
 import { dateKey, formatDate } from "../../utils/date";
 
 function getLoanStatus(loan) {
@@ -15,7 +14,7 @@ function getLoanStatus(loan) {
 }
 
 function MyBorrowedBooks() {
-  const { loans } = useLibrary();
+  const { loans, books } = useLibrary();
   const [filter, setFilter] = useState("all");
   const [query, setQuery] = useState("");
   const visibleLoans = useMemo(() => {
@@ -37,7 +36,7 @@ function MyBorrowedBooks() {
         return matchesFilter && matchesQuery;
       })
       .sort((a, b) => b.borrowedAt.localeCompare(a.borrowedAt));
-  }, [filter, loans, query]);
+  }, [books, filter, loans, query]);
   const filters = [
     { value: "all", label: "All records" },
     { value: "active", label: "On loan" },

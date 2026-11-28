@@ -4,16 +4,16 @@ import BookCover from "../../components/BookCover";
 import Icon from "../../components/Icon";
 import Modal from "../../components/Modal";
 import { useLibrary } from "../../context/useLibrary";
-import { books } from "../../data/books";
 import { addDays, dateKey, formatDate } from "../../utils/date";
 
 function BookDetails() {
   const { bookId } = useParams();
+  const { books, loading, error, activeLoans, borrowLimit, availableCopies, borrowBook } = useLibrary();
   const book = books.find((item) => item.id === bookId);
-  const { activeLoans, borrowLimit, availableCopies, borrowBook } = useLibrary();
   const [dialog, setDialog] = useState(null);
   const [feedback, setFeedback] = useState("");
 
+  if (loading && !book) return <p role="status">Loading book…</p>;
   if (!book) {
     return (
       <section className="empty-state empty-state--page">
@@ -48,8 +48,8 @@ function BookDetails() {
     }
   }
 
-  function confirmBorrow() {
-    const result = borrowBook(book);
+  async function confirmBorrow() {
+    const result = await borrowBook(book);
     if (result.ok) setDialog("success");
     else {
       setFeedback(result.message);
@@ -64,6 +64,7 @@ function BookDetails() {
         <Icon name="chevron" size={14} />
         <span>{book.title}</span>
       </nav>
+      {error && <div className="form-alert form-alert--error" role="alert">{error}</div>}
       <section className="book-detail">
         <div className="book-detail__cover">
           <BookCover book={book} large />
@@ -182,8 +183,7 @@ function BookDetails() {
             <span className="due-preview__duration">14 days</span>
           </div>
           <p className="dialog-note">
-            You can borrow up to 2 books at a time. Late returns incur a $2 daily
-            fine.
+            You can borrow up to 2 books at a time. Any applicable fine is recorded on your account.
           </p>
         </Modal>
       )}

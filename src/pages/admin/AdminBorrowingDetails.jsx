@@ -7,7 +7,7 @@ import { currency, dateKey, daysBetween, formatDate } from "../../utils/date";
 
 function AdminBorrowingDetails() {
   const { loanId } = useParams();
-  const { loans, finePerDay } = useAdmin();
+  const { loans, fines } = useAdmin();
   const loan = loans.find((item) => item.id === loanId);
 
   if (!loan) {
@@ -28,7 +28,7 @@ function AdminBorrowingDetails() {
     : loan.status === "Overdue"
       ? daysBetween(dateKey(new Date()), loan.dueAt)
       : 0;
-  const fine = lateDays * finePerDay;
+  const fine = fines.filter((entry) => entry.borrowing_id === loan.id).reduce((sum, entry) => sum + Number(entry.amount || 0), 0);
 
   return (
     <div className="admin-page-stack">
@@ -56,10 +56,10 @@ function AdminBorrowingDetails() {
           {fine > 0 ? (
             <div className="admin-fine-breakdown">
               <div><span>Days overdue</span><strong>{lateDays} days</strong></div>
-              <div><span>Fine per day</span><strong>{currency(finePerDay)}</strong></div>
+              <div><span>Assessed fine</span><strong>{currency(fine)}</strong></div>
               <div className="admin-fine-breakdown__total"><span>Total fine</span><strong>{currency(fine)}</strong></div>
             </div>
-          ) : <p>{loan.returnedAt ? "This title was returned on time." : "No fine has accrued. The book is due by the date shown."}</p>}
+          ) : <p>{loan.returnedAt ? "No fine was recorded for this return." : loan.status === "Overdue" ? "Any applicable fine will be assessed when the book is returned." : "The book is due by the date shown."}</p>}
           {loan.status !== "Returned" && <Link className="admin-button admin-button--primary admin-button--wide" to={`/admin/returns?loan=${loan.id}`}><Icon name="return" size={15} /> Process return</Link>}
         </article>
       </section>

@@ -9,19 +9,15 @@ function MyProfile() {
   const { signOutAdmin } = useAdmin();
   const navigate = useNavigate();
   const [fullName, setFullName] = useState(user?.fullName ?? "");
-  const [email, setEmail] = useState(user?.email ?? "");
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
   const [emailUpdates, setEmailUpdates] = useState(true);
 
-  function saveProfile(event) {
+  async function saveProfile(event) {
     event.preventDefault();
-    const updated = updateProfile({
-      fullName: fullName.trim(),
-      email: email.trim(),
-    });
+    const updated = await updateProfile({ fullName: fullName.trim() });
     if (!updated) {
-      setError("That email address is already associated with another member.");
+      setError("Your profile could not be saved. Check the connection and try again.");
       return;
     }
     setError("");
@@ -96,13 +92,9 @@ function MyProfile() {
                 <span>Email address</span>
                 <input
                   autoComplete="email"
-                  onChange={(event) => {
-                    setEmail(event.target.value);
-                    setSaved(false);
-                  }}
-                  required
+                  readOnly
                   type="email"
-                  value={email}
+                  value={user?.email ?? ""}
                 />
               </label>
               <label className="field">
