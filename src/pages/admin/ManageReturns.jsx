@@ -13,7 +13,7 @@ import { useAdmin } from "../../context/useAdmin";
 import { addDays, currency, dateKey, daysBetween, formatDate } from "../../utils/date";
 
 function ManageReturns() {
-  const { activeLoans, finePerDay, markReturned } = useAdmin();
+  const { activeLoans, fines, markReturned } = useAdmin();
   const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState(searchParams.get("search") ?? "");
   const [selectedLoanId, setSelectedLoanId] = useState(searchParams.get("loan") ?? "");
@@ -37,7 +37,6 @@ function ManageReturns() {
   const selectedDaysLate = selectedLoan
     ? daysBetween(today, selectedLoan.dueAt)
     : 0;
-  const selectedFine = selectedDaysLate * finePerDay;
 
   function dismissConfirmation() {
     setSelectedLoanId("");
@@ -48,9 +47,9 @@ function ManageReturns() {
     }
   }
 
-  function confirmReturn() {
+  async function confirmReturn() {
     if (!selectedLoan) return;
-    const result = markReturned(selectedLoan.id);
+    const result = await markReturned(selectedLoan.id);
     if (!result.ok) {
       setError(result.message);
       dismissConfirmation();
@@ -71,7 +70,7 @@ function ManageReturns() {
       {error && <div className="admin-flash admin-flash--warning" role="alert"><Icon name="warning" size={16} />{error}</div>}
       <div className="admin-return-overview">
         <div><span className="admin-return-overview__icon"><Icon name="history" size={18} /></span><span>Currently on loan</span><strong>{activeLoans.length}</strong><small>Across {new Set(activeLoans.map((loan) => loan.memberId)).size} members</small></div>
-        <div className={overdueLoans.length ? "admin-return-overview__alert" : ""}><span className="admin-return-overview__icon admin-return-overview__icon--rose"><Icon name="warning" size={18} /></span><span>Overdue books</span><strong>{overdueLoans.length}</strong><small>{overdueLoans.length ? "Fine accrues at $2 per day" : "No overdue returns right now"}</small></div>
+        <div className={overdueLoans.length ? "admin-return-overview__alert" : ""}><span className="admin-return-overview__icon admin-return-overview__icon--rose"><Icon name="warning" size={18} /></span><span>Overdue books</span><strong>{overdueLoans.length}</strong><small>{overdueLoans.length ? "Fine is assessed using the configured library rate" : "No overdue returns right now"}</small></div>
         <div><span className="admin-return-overview__icon admin-return-overview__icon--lavender"><Icon name="calendar" size={18} /></span><span>Due in 3 days</span><strong>{activeLoans.filter((loan) => loan.dueAt >= today && loan.dueAt <= dateKey(addDays(new Date(), 3))).length}</strong><small>Proactive return reminders</small></div>
       </div>
       <section className="admin-panel admin-list-panel">
@@ -81,7 +80,7 @@ function ManageReturns() {
             <input onChange={(event) => setQuery(event.target.value)} placeholder="Search member, book, or record ID..." value={query} />
             {query && <button aria-label="Clear return search" onClick={() => setQuery("")} type="button"><Icon name="close" size={14} /></button>}
           </label>
-          <span className="admin-panel__period"><Icon name="clock" size={14} /> Fine rate {currency(finePerDay)} / day</span>
+          <span className="admin-panel__period"><Icon name="clock" size={14} /> {fines.length} assessed fines</span>
         </div>
         <div className="admin-table-wrap">
           <table className="admin-table admin-returns-table">
@@ -96,7 +95,7 @@ function ManageReturns() {
                     <td>{formatDate(loan.borrowedAt)}</td><td>{formatDate(loan.dueAt)}</td>
                     <td>{lateDays ? <strong className="admin-text-danger">{lateDays} days</strong> : "—"}</td>
                     <td><AdminStatus status={loan.status}>{loan.status}</AdminStatus></td>
-                    <td>{lateDays ? currency(lateDays * finePerDay) : "—"}</td>
+                    <td>{(fines.filter((fine) => fine.borrowing_id === loan.id).reduce((sum, fine) => sum + Number(fine.amount || 0), 0)) ? currency(fines.filter((fine) => fine.borrowing_id === loan.id).reduce((sum, fine) => sum + Number(fine.amount || 0), 0)) : lateDays ? "Assessed on return" : "—"}</td>
                     <td><button className={`admin-button admin-button--small${lateDays ? " admin-button--primary" : " admin-button--outline"}`} onClick={() => setSelectedLoanId(loan.id)} type="button"><Icon name="return" size={14} /> Process return</button></td>
                   </tr>
                 );
@@ -130,13 +129,12 @@ function ManageReturns() {
           <div className="admin-receipt-lines">
             <div><span>Due date</span><strong>{formatDate(selectedLoan.dueAt)}</strong></div>
             <div><span>Actual return date</span><strong>{formatDate(today)}</strong></div>
-            {selectedFine > 0 ? (
+            {selectedDaysLate > 0 ? (
               <>
                 <div><span>Days overdue</span><strong>{selectedDaysLate} days</strong></div>
-                <div><span>Fine per day</span><strong>{currency(finePerDay)}</strong></div>
-                <div className="admin-receipt-lines__total"><span>Fine due</span><strong>{currency(selectedFine)}</strong></div>
+                <div className="admin-receipt-lines__total"><span>Fine</span><strong>Assessed at return</strong></div>
               </>
-            ) : <div className="admin-receipt-lines__clear"><Icon name="check" size={15} /><strong>No Fine — returned on time</strong></div>}
+            ) : <div className="admin-receipt-lines__clear"><Icon name="check" size={15} /><strong>No overdue days</strong></div>}
           </div>
           <p className="admin-modal-note">Confirming this return updates the circulation record and makes the copy available again.</p>
         </Modal>
@@ -158,7 +156,7 @@ function ManageReturns() {
               <div><span>Original due date</span><strong>{formatDate(receipt.dueAt)}</strong></div>
               {receipt.daysLate > 0 ? (
                 <>
-                  <div><span>{receipt.daysLate} overdue days × {currency(finePerDay)}</span><strong>{currency(receipt.fine)}</strong></div>
+                  <div><span>{receipt.daysLate} overdue days</span><strong>{currency(receipt.fine)}</strong></div>
                   <div className="admin-receipt-lines__total"><span>Total fine</span><strong>{currency(receipt.fine)}</strong></div>
                 </>
               ) : <div className="admin-receipt-lines__clear"><Icon name="check" size={15} /><strong>No Fine</strong></div>}

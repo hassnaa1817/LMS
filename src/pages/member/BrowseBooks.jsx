@@ -3,10 +3,9 @@ import { Link, useSearchParams } from "react-router-dom";
 import BookCover from "../../components/BookCover";
 import Icon from "../../components/Icon";
 import { useLibrary } from "../../context/useLibrary";
-import { books } from "../../data/books";
 
 function BrowseBooks() {
-  const { availableCopies } = useLibrary();
+  const { books, categories: categoryRows, availableCopies, loading, error } = useLibrary();
   const [searchParams, setSearchParams] = useSearchParams();
   const query = searchParams.get("search") ?? "";
   const setQuery = (value) => {
@@ -18,10 +17,7 @@ function BrowseBooks() {
   const [category, setCategory] = useState("All books");
   const [availability, setAvailability] = useState("all");
   const [view, setView] = useState("grid");
-  const categories = useMemo(
-    () => ["All books", ...new Set(books.map((book) => book.category))],
-    [],
-  );
+  const categories = useMemo(() => ["All books", ...categoryRows.map((categoryItem) => categoryItem.name)], [categoryRows]);
   const visibleBooks = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return books.filter((book) => {
@@ -36,10 +32,12 @@ function BrowseBooks() {
         (availability === "available" ? copies > 0 : copies === 0);
       return matchesQuery && matchesCategory && matchesAvailability;
     });
-  }, [availability, availableCopies, category, query]);
+  }, [availability, availableCopies, books, category, query]);
 
   return (
     <div className="page-stack">
+      {loading && <p role="status">Loading books…</p>}
+      {error && <div className="form-alert form-alert--error" role="alert">{error}</div>}
       <header className="page-title-row">
         <div>
           <span className="eyebrow">THE COLLECTION</span>

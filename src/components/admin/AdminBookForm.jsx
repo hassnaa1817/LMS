@@ -1,11 +1,8 @@
 import { useState } from "react";
-import { books as initialBooks } from "../../data/books";
 import Icon from "../Icon";
 import Modal from "../Modal";
 
-const categories = [...new Set(initialBooks.map((book) => book.category))];
-
-function AdminBookForm({ book, onClose, onSave }) {
+function AdminBookForm({ book, categories = [], onClose, onSave }) {
   const [coverName, setCoverName] = useState(book?.coverName ?? "");
   const [coverUrl, setCoverUrl] = useState(book?.coverUrl ?? "");
   const [error, setError] = useState("");
@@ -35,10 +32,10 @@ function AdminBookForm({ book, onClose, onSave }) {
     reader.readAsDataURL(file);
   }
 
-  function submit(event) {
+  async function submit(event) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const result = onSave({
+    const result = await onSave({
       ...(book ?? {}),
       id: book?.id,
       title: String(form.get("title")).trim(),
@@ -86,10 +83,9 @@ function AdminBookForm({ book, onClose, onSave }) {
           </label>
           <label className="admin-field">
             <span>Category</span>
-            <select defaultValue={book?.category ?? categories[0]} name="category">
-              {categories.map((category) => <option key={category}>{category}</option>)}
-              <option>Education</option>
-              <option>Social Sciences</option>
+            <select defaultValue={book?.category ?? categories[0]?.name ?? ""} name="category">
+              <option value="">Uncategorized</option>
+              {categories.map((category) => <option key={category.id} value={category.name}>{category.name}</option>)}
             </select>
           </label>
           <label className="admin-field">
@@ -136,7 +132,7 @@ function AdminBookForm({ book, onClose, onSave }) {
               <Icon name="upload" size={18} />
               <span>
                 <strong>{coverName || "Choose a cover image"}</strong>
-                <small>JPG or PNG · The cover is saved with this demo record</small>
+                <small>JPG or PNG · The cover is stored with the book record</small>
               </span>
               <input
                 accept="image/png,image/jpeg,image/webp"

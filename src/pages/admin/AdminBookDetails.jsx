@@ -9,7 +9,7 @@ import { formatDate } from "../../utils/date";
 
 function AdminBookDetails() {
   const { bookId } = useParams();
-  const { books, loans, activeLoans, availableCopies, saveBook } = useAdmin();
+  const { books, categories, loans, activeLoans, availableCopies, saveBook } = useAdmin();
   const [editing, setEditing] = useState(false);
   const [saved, setSaved] = useState(false);
   const book = books.find((item) => item.id === bookId);
@@ -33,8 +33,8 @@ function AdminBookDetails() {
   const available = availableCopies(book);
   const borrowed = activeLoans.filter((loan) => loan.bookId === book.id).length;
 
-  function saveChanges(updatedBook) {
-    const result = saveBook(updatedBook);
+  async function saveChanges(updatedBook) {
+    const result = await saveBook(updatedBook);
     if (!result.ok) return result;
     setEditing(false);
     setSaved(true);
@@ -97,7 +97,7 @@ function AdminBookDetails() {
           {!bookLoans.length && <div className="admin-table-empty">No borrowing history for this title yet.</div>}
         </div>
       </section>
-      {editing && <AdminBookForm book={book} onClose={() => setEditing(false)} onSave={saveChanges} />}
+      {editing && <AdminBookForm book={book} categories={categories} onClose={() => setEditing(false)} onSave={saveChanges} />}
     </div>
   );
 }

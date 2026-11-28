@@ -6,7 +6,7 @@ import { useAdmin } from "../../context/useAdmin";
 function AdminProfile() {
   const { admin, updateAdmin, changeAdminPassword } = useAdmin();
   const [fullName, setFullName] = useState(admin?.fullName ?? "");
-  const [email, setEmail] = useState(admin?.email ?? "");
+  const email = admin?.email ?? "";
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -40,11 +40,11 @@ function AdminProfile() {
     reader.readAsDataURL(file);
   }
 
-  function saveProfile(event) {
+  async function saveProfile(event) {
     event.preventDefault();
-    updateAdmin({ fullName: fullName.trim(), email: email.trim() });
-    setSuccess("Profile details updated.");
-    setError("");
+    const saved = await updateAdmin({ fullName: fullName.trim() });
+    if (saved) { setSuccess("Profile details updated."); setError(""); }
+    else { setError("Profile details could not be saved. Check the connection and try again."); setSuccess(""); }
   }
 
   function savePassword(event) {
@@ -91,7 +91,7 @@ function AdminProfile() {
           </label>
           <h3>{admin?.fullName}</h3>
           <span>{admin?.email}</span>
-          <span className="admin-profile-card__role"><Icon name="shield" size={14} /> Administrator</span>
+          <span className="admin-profile-card__role"><Icon name="shield" size={14} /> {admin?.role}</span>
           <div className="admin-profile-card__meta"><span>WORKSPACE</span><strong>President University Library</strong></div>
           <div className="admin-profile-card__meta"><span>ACCESS LEVEL</span><strong>Library operations</strong></div>
         </aside>
@@ -100,10 +100,10 @@ function AdminProfile() {
             <div className="admin-panel__heading"><div><span className="admin-eyebrow">YOUR ACCOUNT</span><h3>Personal information</h3></div><span className="admin-panel__heading-icon"><Icon name="user" size={17} /></span></div>
             <div className="admin-form-grid">
               <label className="admin-field"><span>Full name</span><input autoComplete="name" onChange={(event) => setFullName(event.target.value)} required value={fullName} /></label>
-              <label className="admin-field"><span>Email address</span><input autoComplete="email" onChange={(event) => setEmail(event.target.value)} required type="email" value={email} /></label>
-              <label className="admin-field admin-field--wide"><span>Role</span><input disabled value="Administrator" /></label>
+              <label className="admin-field"><span>Email address</span><input autoComplete="email" readOnly required type="email" value={email} /></label>
+              <label className="admin-field admin-field--wide"><span>Role</span><input disabled value={admin?.role ?? ""} /></label>
             </div>
-            <div className="admin-form__footer"><span className="admin-form__hint">Your profile is only used for this local demo workspace.</span><button className="admin-button admin-button--primary" type="submit"><Icon name="check" size={15} /> Save changes</button></div>
+            <div className="admin-form__footer"><span className="admin-form__hint">Your profile details are saved to the library database.</span><button className="admin-button admin-button--primary" type="submit"><Icon name="check" size={15} /> Save changes</button></div>
           </form>
           <form className="admin-panel admin-settings-form" onSubmit={savePassword}>
             <div className="admin-panel__heading"><div><span className="admin-eyebrow">ACCOUNT SECURITY</span><h3>Change password</h3></div><span className="admin-panel__heading-icon admin-panel__heading-icon--lavender"><Icon name="shield" size={17} /></span></div>

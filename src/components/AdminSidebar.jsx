@@ -7,6 +7,7 @@ import Icon from "./Icon";
 const navigation = [
   { to: "/admin", label: "Dashboard", icon: "dashboard", end: true },
   { to: "/admin/books", label: "Book management", icon: "books" },
+  { to: "/admin/categories", label: "Categories", icon: "filter" },
   { to: "/admin/members", label: "Member management", icon: "users" },
   { to: "/admin/borrowing", label: "Borrowing management", icon: "history" },
   { to: "/admin/returns", label: "Return management", icon: "return" },
@@ -62,11 +63,11 @@ function AdminSidebar() {
         <AdminAvatar
           className="admin-avatar--sidebar"
           image={admin?.avatarUrl}
-          name={admin?.fullName ?? "Jordan Lee"}
+          name={admin?.fullName ?? "Library staff"}
         />
         <span className="admin-sidebar__identity">
-          <strong>{admin?.fullName ?? "Jordan Lee"}</strong>
-          <small>Administrator</small>
+          <strong>{admin?.fullName ?? "Library staff"}</strong>
+          <small>{admin?.role ?? "Staff"}</small>
         </span>
         <button
           aria-label="Log out"

@@ -5,8 +5,8 @@ import { useAdmin } from "../context/useAdmin";
 import Icon from "../components/Icon";
 
 function Login() {
-  const { user, signIn, signOut } = useLibrary();
-  const { admin, signInAdmin, signOutAdmin } = useAdmin();
+  const { user, signIn } = useLibrary();
+  const { admin, adoptAuthUser } = useAdmin();
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -18,37 +18,18 @@ function Login() {
   if (admin && !user) return <Navigate to="/admin" replace />;
   if (user && !admin) return <Navigate to="/dashboard" replace />;
 
-  function submit(event) {
+  async function submit(event) {
     event.preventDefault();
     setError("");
     setLoading(true);
-    window.setTimeout(() => {
-      const memberResult = signIn(email, password, remember);
-      setLoading(false);
-      if (memberResult.ok) {
-        signOutAdmin();
-        navigate("/dashboard", { replace: true });
-        return;
-      }
-
-      const adminResult = signInAdmin(email, password, remember);
-      if (adminResult.ok) {
-        signOut();
-        navigate("/admin", { replace: true });
-        return;
-      }
-
-      setError("We couldn't verify those credentials. Check your email and password, then try again.");
-    }, 350);
-  }
-
-  function fillDemoAccount(role) {
-    const credentials = role === "admin"
-      ? { email: "admin@president.ac.id", password: "AuroraAdmin2026" }
-      : { email: "raka@president.ac.id", password: "Library2026" };
-    setEmail(credentials.email);
-    setPassword(credentials.password);
-    setError("");
+    const result = await signIn(email, password, remember);
+    setLoading(false);
+    if (!result.ok) { setError(result.message); return; }
+    if (result.role === "member") navigate("/dashboard", { replace: true });
+    else if (["admin", "librarian"].includes(result.role)) {
+      adoptAuthUser(result.profile);
+      navigate("/admin", { replace: true });
+    } else setError("This account does not have a library role.");
   }
 
   return (
@@ -182,18 +163,6 @@ function Login() {
           <Link className="button button--outline button--wide" to="/register">
             Create a member account
           </Link>
-          <div className="demo-access-list">
-            <button className="demo-access" onClick={() => fillDemoAccount("member")} type="button">
-              <Icon name="sparkles" size={15} /> Demo member
-            </button>
-            <button className="demo-access" onClick={() => fillDemoAccount("admin")} type="button">
-              <Icon name="sparkles" size={15} /> Demo administrator
-            </button>
-          </div>
-          <p className="demo-credentials">
-            <span>Member: raka@president.ac.id · Library2026</span>
-            <span>Admin: admin@president.ac.id · AuroraAdmin2026</span>
-          </p>
         </div>
         <footer className="auth-main__footer">
           <span>© 2026 President University Library</span>

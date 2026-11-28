@@ -2,12 +2,11 @@ import { Link, useParams } from "react-router-dom";
 import BookCover from "../../components/BookCover";
 import Icon from "../../components/Icon";
 import { useLibrary } from "../../context/useLibrary";
-import { books } from "../../data/books";
 import { currency, dateKey, daysBetween, formatDate } from "../../utils/date";
 
 function LoanDetails() {
   const { loanId } = useParams();
-  const { loans, finePerDay } = useLibrary();
+  const { loans, books, fines } = useLibrary();
   const loan = loans.find((item) => item.id === loanId);
 
   if (!loan) {
@@ -36,6 +35,7 @@ function LoanDetails() {
         ? daysBetween(dateKey(new Date()), loan.dueAt)
         : 0;
   const statusText = returned ? "Returned" : overdue ? "Overdue" : "On loan";
+  const assessedFine = fines.filter((fine) => fine.borrowing_id === loan.id).reduce((sum, fine) => sum + Number(fine.amount || 0), 0);
 
   return (
     <div className="page-stack">
@@ -113,7 +113,7 @@ function LoanDetails() {
           </div>
           <div>
             <span>Fine</span>
-            <strong>{lateDays ? currency(lateDays * finePerDay) : "No fine"}</strong>
+            <strong>{assessedFine ? currency(assessedFine) : lateDays ? "Assessed on return" : "No fine"}</strong>
           </div>
           {!returned && (
             <Link

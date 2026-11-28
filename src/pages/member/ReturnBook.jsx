@@ -4,11 +4,10 @@ import BookCover from "../../components/BookCover";
 import Icon from "../../components/Icon";
 import Modal from "../../components/Modal";
 import { useLibrary } from "../../context/useLibrary";
-import { books } from "../../data/books";
 import { currency, dateKey, daysBetween, formatDate } from "../../utils/date";
 
 function ReturnBook() {
-  const { activeLoans, finePerDay, returnBook } = useLibrary();
+  const { activeLoans, books, returnBook } = useLibrary();
   const [searchParams, setSearchParams] = useSearchParams();
   const [selectedLoanId, setSelectedLoanId] = useState(
     () => searchParams.get("loan") ?? "",
@@ -28,9 +27,9 @@ function ReturnBook() {
     }
   }
 
-  function confirmReturn() {
+  async function confirmReturn() {
     if (!selectedLoan) return;
-    const result = returnBook(selectedLoan.id);
+    const result = await returnBook(selectedLoan.id);
     if (!result.ok) {
       setError(result.message);
       dismissReturn();
@@ -73,7 +72,7 @@ function ReturnBook() {
           </span>
         </div>
         <span className="return-intro__fine">
-          <Icon name="clock" size={15} /> $2 / day overdue
+          <Icon name="clock" size={15} /> Applicable fines are shown after return
         </span>
       </section>
 
@@ -118,7 +117,7 @@ function ReturnBook() {
                       <span className="status-pill status-pill--overdue">
                         <span /> Overdue
                       </span>
-                      <strong>{currency(daysLate * finePerDay)} fine</strong>
+                  <strong>{daysLate ? "Fine assessed at return" : "No overdue days"}</strong>
                     </>
                   ) : (
                     <span className="status-pill status-pill--active">
@@ -201,14 +200,12 @@ function ReturnBook() {
                 </div>
                 <div>
                   <span>Daily fine</span>
-                  <strong>{currency(finePerDay)} / day</strong>
+                  <strong>As configured by the library</strong>
                 </div>
                 <div className="receipt-lines__total">
                   <span>Total fine</span>
                   <strong>
-                    {currency(
-                      daysBetween(today, selectedLoan.dueAt) * finePerDay,
-                    )}
+                    Assessed by the library
                   </strong>
                 </div>
               </>
@@ -267,7 +264,7 @@ function ReturnBook() {
               {receipt.daysLate > 0 && (
                 <>
                   <div>
-                    <span>{receipt.daysLate} overdue days × $2.00</span>
+                    <span>{receipt.daysLate} overdue days</span>
                     <strong>{currency(receipt.fine)}</strong>
                   </div>
                   <div className="receipt-lines__total">

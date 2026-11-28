@@ -14,7 +14,7 @@ const reportTypes = [
 ];
 
 function Reports() {
-  const { books, members, loans, activeLoans, availableCopies } = useAdmin();
+  const { books, members, loans, fines, activeLoans, availableCopies } = useAdmin();
   const today = new Date();
   const [reportType, setReportType] = useState("Borrowing");
   const [fromDate, setFromDate] = useState(dateKey(new Date(today.getFullYear(), today.getMonth(), 1)));
@@ -46,10 +46,7 @@ function Reports() {
       loan.returnedAt <= toDate,
   ).length;
   const overdueCount = activeLoans.filter((loan) => loan.status === "Overdue").length;
-  const fineTotal = loans.reduce(
-    (sum, loan) => sum + (loan.returnedAt ? loan.daysLate * 2 : 0),
-    0,
-  );
+  const fineTotal = fines.reduce((sum, fine) => sum + Number(fine.amount || 0), 0);
   const categoryRows = books
     .filter((book) => category === "All categories" || book.category === category)
     .reduce((groups, book) => {

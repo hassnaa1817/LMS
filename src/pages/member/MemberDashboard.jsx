@@ -1,12 +1,11 @@
 import { Link } from "react-router-dom";
 import BookCover from "../../components/BookCover";
 import Icon from "../../components/Icon";
-import { books } from "../../data/books";
 import { useLibrary } from "../../context/useLibrary";
 import { dateKey, daysBetween, formatDate } from "../../utils/date";
 
 function MemberDashboard() {
-  const { user, loans, activeLoans, borrowLimit } = useLibrary();
+  const { user, books, loans, activeLoans, borrowLimit } = useLibrary();
   const hour = new Date().getHours();
   const greeting =
     hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
@@ -20,7 +19,7 @@ function MemberDashboard() {
   const today = dateKey(new Date());
   const overdueLoans = activeLoans.filter((loan) => loan.dueAt < today);
   const returnedCount = loans.filter((loan) => loan.returnedAt).length;
-  const featuredBooks = books.filter((book) => book.featured).slice(0, 3);
+  const featuredBooks = books.slice(0, 3);
   const recentLoans = [...loans]
     .sort((a, b) => b.borrowedAt.localeCompare(a.borrowedAt))
     .slice(0, 3);

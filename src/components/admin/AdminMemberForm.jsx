@@ -5,10 +5,10 @@ import Modal from "../Modal";
 function AdminMemberForm({ member, onClose, onSave }) {
   const [error, setError] = useState("");
 
-  function submit(event) {
+  async function submit(event) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const result = onSave({
+    const result = await onSave({
       ...(member ?? {}),
       id: member?.id,
       fullName: String(form.get("fullName")).trim(),
@@ -37,11 +37,11 @@ function AdminMemberForm({ member, onClose, onSave }) {
           </label>
           <label className="admin-field admin-field--wide">
             <span>Email address</span>
-            <input autoComplete="email" defaultValue={member?.email ?? ""} name="email" required type="email" />
+            <input autoComplete="email" defaultValue={member?.email ?? ""} name="email" required type="email" readOnly={Boolean(member?.id)} />
           </label>
           <label className="admin-field">
             <span>Department</span>
-            <input defaultValue={member?.department ?? ""} name="department" required />
+            <input defaultValue={member?.department ?? ""} name="department" required disabled={Boolean(member?.id)} />
           </label>
           <label className="admin-field">
             <span>Phone number</span>

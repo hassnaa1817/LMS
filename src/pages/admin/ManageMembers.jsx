@@ -16,7 +16,7 @@ import { formatDate } from "../../utils/date";
 const PAGE_SIZE = 7;
 
 function ManageMembers() {
-  const { members, loans, activeLoans, saveMember, toggleMemberStatus, deleteMember } = useAdmin();
+  const { members, loans, activeLoans, saveMember, deleteMember } = useAdmin();
   const [searchParams, setSearchParams] = useSearchParams();
   const [statusFilter, setStatusFilter] = useState("All members");
   const [sort, setSort] = useState("name");
@@ -69,8 +69,8 @@ function ManageMembers() {
     }
   }
 
-  function submitMember(member) {
-    const result = saveMember(member);
+  async function submitMember(member) {
+    const result = await saveMember(member);
     if (result?.ok === false) return result;
     setFeedback(member.id ? "Member profile updated." : "Member account created.");
     closeForm();
@@ -116,9 +116,9 @@ function ManageMembers() {
           </label>
           <label className="admin-filter-select">
             <Icon name="filter" size={15} />
-            <span className="visually-hidden">Filter account status</span>
+            <span className="visually-hidden">Filter member type</span>
             <select onChange={(event) => { setStatusFilter(event.target.value); setPage(1); }} value={statusFilter}>
-              <option>All members</option><option>Active</option><option>Suspended</option>
+              <option>All members</option><option>Member</option>
             </select>
           </label>
           <label className="admin-filter-select admin-filter-select--sort">
@@ -154,7 +154,6 @@ function ManageMembers() {
                       <div className="admin-row-actions">
                         <Link aria-label={`View ${member.fullName}`} className="admin-action-button" title="View member" to={`/admin/members/${member.id}`}><Icon name="eye" size={15} /></Link>
                         <button aria-label={`Edit ${member.fullName}`} className="admin-action-button" onClick={() => setMemberForm(member)} title="Edit member" type="button"><Icon name="edit" size={15} /></button>
-                        <button aria-label={`${member.status === "Active" ? "Suspend" : "Activate"} ${member.fullName}`} className={`admin-action-button${member.status === "Active" ? " admin-action-button--warning" : ""}`} onClick={() => toggleMemberStatus(member.id)} title={member.status === "Active" ? "Suspend account" : "Activate account"} type="button"><Icon name="shield" size={15} /></button>
                         <button aria-label={`Delete ${member.fullName}`} className="admin-action-button admin-action-button--danger" onClick={() => setDeleteTarget(member)} title="Delete member" type="button"><Icon name="trash" size={15} /></button>
                       </div>
                     </td>
