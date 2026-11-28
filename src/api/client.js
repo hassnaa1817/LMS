@@ -1,4 +1,6 @@
-const API_BASE = (import.meta.env.VITE_API_URL || "http://localhost:5000").replace(/\/$/, "");
+// In local development, route /api through Vite's proxy. This avoids browser
+// CORS and localhost IPv4/IPv6 differences. Deployments can set VITE_API_URL.
+const API_BASE = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
 const SESSION_KEY = "lms-auth-session";
 
 export function getSession() {
@@ -32,8 +34,10 @@ async function request(path, options = {}, retry = true) {
   let response;
   try {
     response = await fetch(`${API_BASE}${path}`, { ...options, headers });
-  } catch {
-    throw new Error("The library API could not be reached. Check that the backend is running.");
+  } catch (cause) {
+    const destination = API_BASE || `${window.location.origin}/api (Vite proxy to 127.0.0.1:5000)`;
+    console.error("LMS API network request failed:", cause);
+    throw new Error(`Could not reach the LMS API at ${destination}. Confirm that Express is listening on port 5000 and that Vite is running with its API proxy.`);
   }
   if (response.status === 401 && retry && current?.value?.refresh_token && path !== "/api/auth/login") {
     const refreshed = await fetch(`${API_BASE}/api/auth/refresh`, {
@@ -54,6 +58,7 @@ async function request(path, options = {}, retry = true) {
 
 export const api = {
   request,
+  health: () => request("/api/health", {}, false),
   login: async (email, password, remember) => {
     const session = await request("/api/auth/login", { method: "POST", body: JSON.stringify({ email, password }) }, false);
     saveSession(session, remember);
