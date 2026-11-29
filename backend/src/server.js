@@ -10,18 +10,52 @@ if (envResult.error && envResult.error.code !== "ENOENT") {
 
 const express = require("express");
 const cors = require("cors");
-const databaseModule = require("./db");
-const pool = databaseModule?.pool
-  ?? databaseModule?.default?.pool
-  ?? databaseModule?.default
-  ?? databaseModule;
+const { Pool } = require("pg");
 const redactDatabaseSecrets = require("./redactDatabaseSecrets");
 const { getSupabaseConfig } = require("./supabaseConfig");
 const { authenticate, allowRoles } = require("./middleware/auth");
 
-if (typeof pool?.query !== "function" || typeof pool?.connect !== "function") {
-  throw new TypeError("Database module did not provide a valid PostgreSQL Pool.");
+const connectionString = process.env.DATABASE_URL?.trim();
+if (!connectionString) {
+  throw new Error("DATABASE_URL is missing or empty. Configure it in the backend .env file locally and in Vercel Production Environment Variables.");
 }
+
+function getConnectionDetails(value) {
+  try {
+    const url = new URL(value);
+    return {
+      protocol: url.protocol,
+      hostname: url.hostname,
+      port: url.port || "5432 (default)",
+      username: url.username ? `${decodeURIComponent(url.username).slice(0, 2)}***` : "missing",
+      database: url.pathname.slice(1) || "missing",
+      passwordPresent: Boolean(url.password),
+      sslMode: url.searchParams.get("sslmode") || "configured by pool",
+    };
+  } catch {
+    return null;
+  }
+}
+
+const connectionDetails = getConnectionDetails(connectionString);
+if (!connectionDetails || !["postgres:", "postgresql:"].includes(connectionDetails.protocol)) {
+  throw new Error("DATABASE_URL must be a valid PostgreSQL connection URL.");
+}
+
+const pool = new Pool({
+  connectionString,
+  ssl: { rejectUnauthorized: false },
+  connectionTimeoutMillis: 10000,
+});
+
+pool.on("error", (error) => {
+  console.error("Unexpected database pool error:", {
+    code: error.code || "unknown",
+    message: redactDatabaseSecrets(error.message),
+  });
+});
+
+console.log("PostgreSQL connection target:", connectionDetails);
 
 const app = express();
 app.use(cors({ origin: process.env.CLIENT_ORIGIN || "http://localhost:5173" }));
