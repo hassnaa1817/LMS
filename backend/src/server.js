@@ -12,13 +12,14 @@ const express = require("express");
 const cors = require("cors");
 const pool = require("./db");
 const redactDatabaseSecrets = require("./redactDatabaseSecrets");
+const { getSupabaseConfig } = require("./supabaseConfig");
 const { authenticate, allowRoles } = require("./middleware/auth");
 
 const app = express();
 app.use(cors({ origin: process.env.CLIENT_ORIGIN || "http://localhost:5173" }));
 app.use(express.json({ limit: "1mb" }));
-if (!process.env.SUPABASE_URL || !process.env.SUPABASE_ANON_KEY) {
-  console.warn("Supabase Auth settings are missing; login and authenticated API routes will not work until SUPABASE_URL and SUPABASE_ANON_KEY are set in backend/.env.");
+if (!getSupabaseConfig().configured) {
+  console.warn("Supabase Auth is unavailable: SUPABASE_URL and/or SUPABASE_ANON_KEY are missing or blank in this deployment environment.");
 }
 app.get("/api/health", async (_req, res, next) => {
   try { await pool.query("select 1"); res.json({ status: "ok", database: "connected" }); } catch (error) { next(error); }
@@ -37,14 +38,15 @@ app.get("/api/db-test", async (_req, res) => {
 });
 
 async function supabaseAuthRequest(path, body) {
-  if (!process.env.SUPABASE_URL || !process.env.SUPABASE_ANON_KEY) {
+  const { url, anonKey, configured } = getSupabaseConfig();
+  if (!configured) {
     const error = new Error("Supabase Auth is not configured on the backend.");
     error.status = 503;
     throw error;
   }
-  const response = await fetch(`${process.env.SUPABASE_URL}/auth/v1/${path}`, {
+  const response = await fetch(`${url}/auth/v1/${path}`, {
     method: "POST",
-    headers: { apikey: process.env.SUPABASE_ANON_KEY, "Content-Type": "application/json" },
+    headers: { apikey: anonKey, "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
   const payload = await response.json().catch(() => ({}));
