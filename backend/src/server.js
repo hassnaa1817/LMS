@@ -10,10 +10,18 @@ if (envResult.error && envResult.error.code !== "ENOENT") {
 
 const express = require("express");
 const cors = require("cors");
-const pool = require("./db");
+const databaseModule = require("./db");
+const pool = databaseModule?.pool
+  ?? databaseModule?.default?.pool
+  ?? databaseModule?.default
+  ?? databaseModule;
 const redactDatabaseSecrets = require("./redactDatabaseSecrets");
 const { getSupabaseConfig } = require("./supabaseConfig");
 const { authenticate, allowRoles } = require("./middleware/auth");
+
+if (typeof pool?.query !== "function" || typeof pool?.connect !== "function") {
+  throw new TypeError("Database module did not provide a valid PostgreSQL Pool.");
+}
 
 const app = express();
 app.use(cors({ origin: process.env.CLIENT_ORIGIN || "http://localhost:5173" }));

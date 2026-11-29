@@ -48,4 +48,6 @@ pool.on("error", (error) => {
   });
 });
 
-module.exports = pool;
+// Export a named pool instead of relying on a bare CommonJS default. This
+// keeps the module shape explicit when Vercel bundles the Express service.
+module.exports = { pool };
