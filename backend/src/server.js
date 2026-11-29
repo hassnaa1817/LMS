@@ -11,13 +11,15 @@ if (envResult.error && envResult.error.code !== "ENOENT") {
 const express = require("express");
 const cors = require("cors");
 const pool = require("./db");
+const redactDatabaseSecrets = require("./redactDatabaseSecrets");
+const { getSupabaseConfig } = require("./supabaseConfig");
 const { authenticate, allowRoles } = require("./middleware/auth");
 
 const app = express();
 app.use(cors({ origin: process.env.CLIENT_ORIGIN || "http://localhost:5173" }));
 app.use(express.json({ limit: "1mb" }));
-if (!process.env.SUPABASE_URL || !process.env.SUPABASE_ANON_KEY) {
-  console.warn("Supabase Auth settings are missing; login and authenticated API routes will not work until SUPABASE_URL and SUPABASE_ANON_KEY are set in backend/.env.");
+if (!getSupabaseConfig().configured) {
+  console.warn("Supabase Auth is unavailable: SUPABASE_URL and/or SUPABASE_ANON_KEY are missing or blank in this deployment environment.");
 }
 app.get("/api/health", async (_req, res, next) => {
   try { await pool.query("select 1"); res.json({ status: "ok", database: "connected" }); } catch (error) { next(error); }
@@ -29,21 +31,22 @@ app.get("/api/db-test", async (_req, res) => {
   } catch (error) {
     console.error("Database health check failed:", {
       code: error.code || "unknown",
-      message: pool.redactDatabaseSecrets(error.message),
+      message: redactDatabaseSecrets(error.message),
     });
     res.status(503).json({ success: false, message: "Database connection failed." });
   }
 });
 
 async function supabaseAuthRequest(path, body) {
-  if (!process.env.SUPABASE_URL || !process.env.SUPABASE_ANON_KEY) {
+  const { url, anonKey, configured } = getSupabaseConfig();
+  if (!configured) {
     const error = new Error("Supabase Auth is not configured on the backend.");
     error.status = 503;
     throw error;
   }
-  const response = await fetch(`${process.env.SUPABASE_URL}/auth/v1/${path}`, {
+  const response = await fetch(`${url}/auth/v1/${path}`, {
     method: "POST",
-    headers: { apikey: process.env.SUPABASE_ANON_KEY, "Content-Type": "application/json" },
+    headers: { apikey: anonKey, "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
   const payload = await response.json().catch(() => ({}));
@@ -180,6 +183,6 @@ app.post("/api/borrowings/:id/return",returnBorrowing);
 app.get("/api/fines",async(req,res,next)=>{try{const isStaff=['admin','librarian'].includes(req.user.role);res.json(await query("select * from public.fines where member_id=$1 or $2 order by created_at desc",[req.user.id,isStaff]));}catch(e){next(e);}});
 app.get("/api/fines/:id",async(req,res,next)=>{try{const [row]=await query("select * from public.fines where id=$1 and (member_id=$2 or $3)",[req.params.id,req.user.id,['admin','librarian'].includes(req.user.role)]);row?res.json(row):fail(res,404,"Fine not found.");}catch(e){next(e);}});
 
-app.use((error,_req,res,next)=>{void next;console.error("Request failed:",pool.redactDatabaseSecrets(error.message));const status=error.status|| (error.code==="23505"?409:error.code==="23503"?409:error.code==="23514"?400:500);res.status(status).json({error:status<500?error.message:"The request could not be completed."});});
+app.use((error,_req,res,next)=>{void next;const safeMessage=redactDatabaseSecrets(error.message);console.error("Request failed:",safeMessage);const status=error.status|| (error.code==="23505"?409:error.code==="23503"?409:error.code==="23514"?400:500);res.status(status).json({error:status<500?safeMessage:"The request could not be completed."});});
 const port=Number(process.env.PORT||5000);
 app.listen(port,()=>console.log(`LMS API listening on port ${port}`));

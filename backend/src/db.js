@@ -1,4 +1,5 @@
 const { Pool } = require("pg");
+const redactDatabaseSecrets = require("./redactDatabaseSecrets");
 
 const connectionString = process.env.DATABASE_URL?.trim();
 
@@ -40,18 +41,6 @@ const pool = new Pool({
   connectionTimeoutMillis: 10000,
 });
 
-function redactDatabaseSecrets(message) {
-  let safeMessage = String(message || "Unknown PostgreSQL error");
-  if (connectionString) {
-    safeMessage = safeMessage.split(connectionString).join("[DATABASE_URL redacted]");
-    try {
-      const password = decodeURIComponent(new URL(connectionString).password);
-      if (password) safeMessage = safeMessage.split(password).join("[password redacted]");
-    } catch { /* The malformed URL itself is never logged. */ }
-  }
-  return safeMessage;
-}
-
 pool.on("error", (error) => {
   console.error("Unexpected database pool error:", {
     code: error.code || "unknown",
@@ -59,5 +48,4 @@ pool.on("error", (error) => {
   });
 });
 
-pool.redactDatabaseSecrets = redactDatabaseSecrets;
 module.exports = pool;
