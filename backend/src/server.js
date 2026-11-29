@@ -19,7 +19,7 @@ const app = express();
 app.use(cors({ origin: process.env.CLIENT_ORIGIN || "http://localhost:5173" }));
 app.use(express.json({ limit: "1mb" }));
 if (!getSupabaseConfig().configured) {
-  console.warn("Supabase Auth is unavailable: SUPABASE_URL and/or SUPABASE_ANON_KEY are missing or blank in this deployment environment.");
+  console.warn("Supabase Auth is unavailable: SUPABASE_URL must be the project URL (without an API path) and SUPABASE_ANON_KEY must be set in this deployment environment.");
 }
 app.get("/api/health", async (_req, res, next) => {
   try { await pool.query("select 1"); res.json({ status: "ok", database: "connected" }); } catch (error) { next(error); }
@@ -40,7 +40,7 @@ app.get("/api/db-test", async (_req, res) => {
 async function supabaseAuthRequest(path, body) {
   const { url, anonKey, configured } = getSupabaseConfig();
   if (!configured) {
-    const error = new Error("Supabase Auth is not configured on the backend.");
+    const error = new Error("Supabase Auth is not configured with a valid project URL and anon key.");
     error.status = 503;
     throw error;
   }
