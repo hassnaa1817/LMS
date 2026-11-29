@@ -35,18 +35,14 @@ Start the backend and frontend together from the project root:
 npm run dev:all
 ```
 
-<<<<<<< HEAD
-In development, Vite proxies `/api` requests to `http://127.0.0.1:5000`, keeping browser requests same-origin and avoiding CORS and localhost address-family issues. If deploying the frontend separately, set the public `VITE_API_URL` variable to the API origin and configure the backend `CLIENT_ORIGIN` to match. Create member accounts from the registration page. Staff roles must be assigned to the Auth-linked profile by an administrator; public registration always creates the `member` role.
-=======
-The command starts Express on port 5000 and Vite on port 5173. In development, the frontend uses relative `/api` URLs and Vite proxies them to `http://127.0.0.1:5000`, keeping browser requests same-origin. Stop any existing dev server terminals before running it. If deploying the frontend separately, set the public `VITE_API_URL` variable to the API origin and configure the backend `CLIENT_ORIGIN` to match. Create member accounts from the registration page. Staff roles must be assigned to the Auth-linked profile by an administrator; public registration always creates the `member` role.
->>>>>>> main
+The command starts Express on port 5000 and Vite on port 5173. In development, the frontend uses relative `/api` URLs and Vite proxies them to `http://127.0.0.1:5000`, keeping browser requests same-origin and avoiding CORS and localhost address-family issues. Stop any existing dev server terminals before running it. If deploying the frontend separately, set the public `VITE_API_URL` variable to the API origin and configure the backend `CLIENT_ORIGIN` to match. Create member accounts from the registration page. Staff roles must be assigned to the Auth-linked profile by an administrator; public registration always creates the `member` role.
 
 ## Connected features
 
 - Member sign-in/registration, catalog browsing, book details, checkout, returns, borrowing history, profile name, and fines use live API data.
 - Admin dashboard, books and inventory, member directory, borrowing history, returns, reports, and profile name use live API data.
 - Book creation and copy-count updates run through database transactions. Checkout locks the selected copy; member checkout is capped at two active records. Return updates the borrowing and copy and creates a fine only when `FINE_PER_DAY` is configured above zero.
-- The categories screen reads live category rows. Category create/update/delete routes exist, though the current screen is read-only.
+- The categories screen reads live category rows and supports category create, update, and delete through the API.
 
 The current schema has no member department, suspension state, avatar, or account deletion workflow. The UI therefore does not claim to persist those fields. Creating member logins remains part of public registration; the admin form cannot provision another Auth account. Admin password changes are not implemented in the API.
 
