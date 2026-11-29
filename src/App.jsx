@@ -68,6 +68,8 @@ function AppRoutes() {
       <Route element={<Login />} path="/login" />
       <Route element={<Register />} path="/register" />
       <Route element={<Navigate replace to="/login" />} path="/admin/login" />
+      <Route element={<Navigate replace to="/admin" />} path="/admin/dashboard" />
+      <Route element={<Navigate replace to="/dashboard" />} path="/member/dashboard" />
       <Route element={<RequireAdmin />} path="/admin">
         <Route element={<AdminLayout />}>
           <Route element={<AdminDashboard />} index />
