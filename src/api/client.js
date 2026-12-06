@@ -118,7 +118,7 @@ export function mapBook(row) {
 export function mapMember(row) {
   return {
     ...row, fullName: row.full_name, joinedAt: row.created_at?.slice(0, 10) || "",
-    status: "Member", phone: row.phone || "",
+    status: "Member",
   };
 }
 
