@@ -1,0 +1,322 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="l2-library" name="Level 2 DFD">
+    <mxGraphModel dx="1251" dy="2708" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2140" pageHeight="1940" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#193b3a;" value="1.0  Identity and Profile Management" vertex="1">
+          <mxGeometry height="28" width="900" x="48" y="87" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#fff2db;strokeColor=#c7953c;fontColor=#193b3a;fontSize=14;fontStyle=0;" value="Member / Staff" vertex="1">
+          <mxGeometry height="72" width="205" x="55" y="197" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=14;fillColor=#e5f0ee;strokeColor=#2f6f69;fontColor=#193b3a;fontSize=16;fontStyle=1;" value="1.1 Register Member Account" vertex="1">
+          <mxGeometry height="92" width="255" x="350" y="269" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=14;fillColor=#e5f0ee;strokeColor=#2f6f69;fontColor=#193b3a;fontSize=16;fontStyle=1;" value="1.2 Authenticate / Refresh Session" vertex="1">
+          <mxGeometry height="92" width="255" x="635" y="-380" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=14;fillColor=#e5f0ee;strokeColor=#2f6f69;fontColor=#193b3a;fontSize=16;fontStyle=1;" value="1.3 Read or Update Profile" vertex="1">
+          <mxGeometry height="92" width="255" x="1180" y="-460" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" style="html=1;whiteSpace=wrap;shape=datastore;fillColor=#e8f1f0;strokeColor=#557774;fontColor=#193b3a;fontSize=14;fontStyle=0;" value="D1  Supabase Auth Users" vertex="1">
+          <mxGeometry height="42" width="410" x="1570" y="143" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" style="html=1;whiteSpace=wrap;shape=datastore;fillColor=#e8f1f0;strokeColor=#557774;fontColor=#193b3a;fontSize=14;fontStyle=0;" value="D2  Profiles" vertex="1">
+          <mxGeometry height="42" width="410" x="1570" y="191" as="geometry" />
+        </mxCell>
+        <mxCell id="9" edge="1" parent="1" source="3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="4" value="Registration details">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="10" edge="1" parent="1" source="4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="5" value="Credentials / auth result">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="11" edge="1" parent="1" source="5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="6" value="Verified identity / profile data">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="12" edge="1" parent="1" source="4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="7" value="Sign-up request">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="13" edge="1" parent="1" source="5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="7" value="Credentials / refresh token">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="14" edge="1" parent="1" source="8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="5" value="Profile lookup">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="15" edge="1" parent="1" source="8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="6" value="Profile changes / profile record">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="16" edge="1" parent="1" source="6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="3" value="Profile / auth result">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="17" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#193b3a;" value="2.0  Catalog and Inventory Management" vertex="1">
+          <mxGeometry height="28" width="900" x="48" y="427" as="geometry" />
+        </mxCell>
+        <mxCell id="18" parent="1" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#fff2db;strokeColor=#c7953c;fontColor=#193b3a;fontSize=14;fontStyle=0;" value="Member / Staff" vertex="1">
+          <mxGeometry height="72" width="205" x="55" y="537" as="geometry" />
+        </mxCell>
+        <mxCell id="19" parent="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=14;fillColor=#e5f0ee;strokeColor=#2f6f69;fontColor=#193b3a;fontSize=16;fontStyle=1;" value="2.1 Browse Catalog and Details" vertex="1">
+          <mxGeometry height="92" width="255" x="380" y="525" as="geometry" />
+        </mxCell>
+        <mxCell id="20" parent="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=14;fillColor=#e5f0ee;strokeColor=#2f6f69;fontColor=#193b3a;fontSize=16;fontStyle=1;" value="2.2 Maintain Books and Copies" vertex="1">
+          <mxGeometry height="92" width="255" x="735" y="525" as="geometry" />
+        </mxCell>
+        <mxCell id="21" parent="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=14;fillColor=#e5f0ee;strokeColor=#2f6f69;fontColor=#193b3a;fontSize=16;fontStyle=1;" value="2.3 Maintain Categories" vertex="1">
+          <mxGeometry height="92" width="255" x="1090" y="525" as="geometry" />
+        </mxCell>
+        <mxCell id="22" parent="1" style="html=1;whiteSpace=wrap;shape=datastore;fillColor=#e8f1f0;strokeColor=#557774;fontColor=#193b3a;fontSize=14;fontStyle=0;" value="D3  Books" vertex="1">
+          <mxGeometry height="42" width="410" x="1570" y="483" as="geometry" />
+        </mxCell>
+        <mxCell id="23" parent="1" style="html=1;whiteSpace=wrap;shape=datastore;fillColor=#e8f1f0;strokeColor=#557774;fontColor=#193b3a;fontSize=14;fontStyle=0;" value="D4  Book Copies" vertex="1">
+          <mxGeometry height="42" width="410" x="1570" y="531" as="geometry" />
+        </mxCell>
+        <mxCell id="24" parent="1" style="html=1;whiteSpace=wrap;shape=datastore;fillColor=#e8f1f0;strokeColor=#557774;fontColor=#193b3a;fontSize=14;fontStyle=0;" value="D5  Categories" vertex="1">
+          <mxGeometry height="42" width="410" x="1570" y="579" as="geometry" />
+        </mxCell>
+        <mxCell id="25" edge="1" parent="1" source="18" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="19" value="Catalog query">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="26" edge="1" parent="1" source="19" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="20" value="Book selection / stock data">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="27" edge="1" parent="1" source="20" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="21" value="Book category reference">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="28" edge="1" parent="1" source="22" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="19" value="Book query / details">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="29" edge="1" parent="1" source="23" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="19" value="Availability query">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="30" edge="1" parent="1" source="24" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="19" value="Category query">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="31" edge="1" parent="1" source="20" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="22" value="Book create / update / delete">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="32" edge="1" parent="1" source="20" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="23" value="Copy inventory changes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="33" edge="1" parent="1" source="21" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="24" value="Category create / update / delete">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="34" edge="1" parent="1" source="19" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="18" value="Catalog and availability">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="35" edge="1" parent="1" source="20" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="18" value="Book / inventory result">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="36" edge="1" parent="1" source="21" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="18" value="Category result">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="37" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#193b3a;" value="3.0  Borrowing and Return Processing" vertex="1">
+          <mxGeometry height="28" width="900" x="48" y="767" as="geometry" />
+        </mxCell>
+        <mxCell id="38" parent="1" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#fff2db;strokeColor=#c7953c;fontColor=#193b3a;fontSize=14;fontStyle=0;" value="Member / Staff" vertex="1">
+          <mxGeometry height="72" width="205" x="55" y="877" as="geometry" />
+        </mxCell>
+        <mxCell id="39" parent="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=14;fillColor=#e5f0ee;strokeColor=#2f6f69;fontColor=#193b3a;fontSize=16;fontStyle=1;" value="3.1 Validate and Create Borrowing" vertex="1">
+          <mxGeometry height="92" width="255" x="380" y="865" as="geometry" />
+        </mxCell>
+        <mxCell id="40" parent="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=14;fillColor=#e5f0ee;strokeColor=#2f6f69;fontColor=#193b3a;fontSize=16;fontStyle=1;" value="3.2 Retrieve Borrowing Records" vertex="1">
+          <mxGeometry height="92" width="255" x="735" y="865" as="geometry" />
+        </mxCell>
+        <mxCell id="41" parent="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=14;fillColor=#e5f0ee;strokeColor=#2f6f69;fontColor=#193b3a;fontSize=16;fontStyle=1;" value="3.3 Process Return and Assess Fine" vertex="1">
+          <mxGeometry height="92" width="255" x="1090" y="865" as="geometry" />
+        </mxCell>
+        <mxCell id="42" parent="1" style="html=1;whiteSpace=wrap;shape=datastore;fillColor=#e8f1f0;strokeColor=#557774;fontColor=#193b3a;fontSize=14;fontStyle=0;" value="D2  Profiles" vertex="1">
+          <mxGeometry height="42" width="410" x="1570" y="823" as="geometry" />
+        </mxCell>
+        <mxCell id="43" parent="1" style="html=1;whiteSpace=wrap;shape=datastore;fillColor=#e8f1f0;strokeColor=#557774;fontColor=#193b3a;fontSize=14;fontStyle=0;" value="D4  Book Copies" vertex="1">
+          <mxGeometry height="42" width="410" x="1570" y="871" as="geometry" />
+        </mxCell>
+        <mxCell id="44" parent="1" style="html=1;whiteSpace=wrap;shape=datastore;fillColor=#e8f1f0;strokeColor=#557774;fontColor=#193b3a;fontSize=14;fontStyle=0;" value="D6  Borrowings" vertex="1">
+          <mxGeometry height="42" width="410" x="1570" y="919" as="geometry" />
+        </mxCell>
+        <mxCell id="45" parent="1" style="html=1;whiteSpace=wrap;shape=datastore;fillColor=#e8f1f0;strokeColor=#557774;fontColor=#193b3a;fontSize=14;fontStyle=0;" value="D7  Borrowing Items" vertex="1">
+          <mxGeometry height="42" width="410" x="1570" y="967" as="geometry" />
+        </mxCell>
+        <mxCell id="46" parent="1" style="html=1;whiteSpace=wrap;shape=datastore;fillColor=#e8f1f0;strokeColor=#557774;fontColor=#193b3a;fontSize=14;fontStyle=0;" value="D8  Fines" vertex="1">
+          <mxGeometry height="42" width="410" x="1570" y="1015" as="geometry" />
+        </mxCell>
+        <mxCell id="47" edge="1" parent="1" source="38" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="39" value="Copy selection / borrowing request">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="48" edge="1" parent="1" source="39" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="40" value="Created borrowing / status">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="49" edge="1" parent="1" source="40" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="41" value="Borrowing record / return request">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="50" edge="1" parent="1" source="39" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="42" value="Member identity / role">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="51" edge="1" parent="1" source="43" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="39" value="Availability check / mark borrowed">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="52" edge="1" parent="1" source="39" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="44" value="Create borrowing">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="53" edge="1" parent="1" source="39" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="45" value="Create borrowed-copy items">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="54" edge="1" parent="1" source="44" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="40" value="Borrowing query / records">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="55" edge="1" parent="1" source="45" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="40" value="Borrowing item details">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="56" edge="1" parent="1" source="41" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="44" value="Return date / status update">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="57" edge="1" parent="1" source="41" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="45" value="Returned copy references">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="58" edge="1" parent="1" source="41" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="43" value="Mark copies available">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="59" edge="1" parent="1" source="41" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="46" value="Conditional fine record">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="60" edge="1" parent="1" source="41" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="38" value="Return confirmation / fine amount">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="61" edge="1" parent="1" source="40" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="38" value="Borrowing history / receipt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="62" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;fontStyle=0;fontColor=#795b20;" value="Fine record is created only when overdue and FINE_PER_DAY &gt; 0." vertex="1">
+          <mxGeometry height="21" width="900" x="380" y="990" as="geometry" />
+        </mxCell>
+        <mxCell id="63" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#193b3a;" value="4.0  Member Records and Fines" vertex="1">
+          <mxGeometry height="28" width="900" x="48" y="1107" as="geometry" />
+        </mxCell>
+        <mxCell id="64" parent="1" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#fff2db;strokeColor=#c7953c;fontColor=#193b3a;fontSize=14;fontStyle=0;" value="Member / Staff" vertex="1">
+          <mxGeometry height="72" width="205" x="55" y="1217" as="geometry" />
+        </mxCell>
+        <mxCell id="65" parent="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=14;fillColor=#e5f0ee;strokeColor=#2f6f69;fontColor=#193b3a;fontSize=16;fontStyle=1;" value="4.1 Retrieve Member Records" vertex="1">
+          <mxGeometry height="92" width="255" x="380" y="1205" as="geometry" />
+        </mxCell>
+        <mxCell id="66" parent="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=14;fillColor=#e5f0ee;strokeColor=#2f6f69;fontColor=#193b3a;fontSize=16;fontStyle=1;" value="4.2 Retrieve Borrowing History" vertex="1">
+          <mxGeometry height="92" width="255" x="735" y="1205" as="geometry" />
+        </mxCell>
+        <mxCell id="67" parent="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=14;fillColor=#e5f0ee;strokeColor=#2f6f69;fontColor=#193b3a;fontSize=16;fontStyle=1;" value="4.3 Retrieve Fine Records" vertex="1">
+          <mxGeometry height="92" width="255" x="1090" y="1205" as="geometry" />
+        </mxCell>
+        <mxCell id="68" parent="1" style="html=1;whiteSpace=wrap;shape=datastore;fillColor=#e8f1f0;strokeColor=#557774;fontColor=#193b3a;fontSize=14;fontStyle=0;" value="D2  Profiles" vertex="1">
+          <mxGeometry height="42" width="410" x="1570" y="1163" as="geometry" />
+        </mxCell>
+        <mxCell id="69" parent="1" style="html=1;whiteSpace=wrap;shape=datastore;fillColor=#e8f1f0;strokeColor=#557774;fontColor=#193b3a;fontSize=14;fontStyle=0;" value="D6  Borrowings" vertex="1">
+          <mxGeometry height="42" width="410" x="1570" y="1211" as="geometry" />
+        </mxCell>
+        <mxCell id="70" parent="1" style="html=1;whiteSpace=wrap;shape=datastore;fillColor=#e8f1f0;strokeColor=#557774;fontColor=#193b3a;fontSize=14;fontStyle=0;" value="D7  Borrowing Items" vertex="1">
+          <mxGeometry height="42" width="410" x="1570" y="1259" as="geometry" />
+        </mxCell>
+        <mxCell id="71" parent="1" style="html=1;whiteSpace=wrap;shape=datastore;fillColor=#e8f1f0;strokeColor=#557774;fontColor=#193b3a;fontSize=14;fontStyle=0;" value="D8  Fines" vertex="1">
+          <mxGeometry height="42" width="410" x="1570" y="1307" as="geometry" />
+        </mxCell>
+        <mxCell id="72" edge="1" parent="1" source="64" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="65" value="Member lookup / member request">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="73" edge="1" parent="1" source="65" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="66" value="Member identity / selected member">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="74" edge="1" parent="1" source="66" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="67" value="Borrowing history / fine query">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="75" edge="1" parent="1" source="68" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="65" value="Member profile query / staff updates">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="76" edge="1" parent="1" source="65" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="64" value="Member profile / directory">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="77" edge="1" parent="1" source="69" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="66" value="Member borrowing query">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="78" edge="1" parent="1" source="70" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="66" value="Borrowed-copy details">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="79" edge="1" parent="1" source="66" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="64" value="Borrowing history">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="80" edge="1" parent="1" source="71" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="67" value="Member fine query">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="81" edge="1" parent="1" source="67" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="64" value="Fine amounts and status">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="82" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#193b3a;" value="5.0  Reports and Operational Summaries" vertex="1">
+          <mxGeometry height="28" width="900" x="48" y="1447" as="geometry" />
+        </mxCell>
+        <mxCell id="83" parent="1" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#fff2db;strokeColor=#c7953c;fontColor=#193b3a;fontSize=14;fontStyle=0;" value="Staff" vertex="1">
+          <mxGeometry height="72" width="205" x="55" y="1557" as="geometry" />
+        </mxCell>
+        <mxCell id="84" parent="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=14;fillColor=#e5f0ee;strokeColor=#2f6f69;fontColor=#193b3a;fontSize=16;fontStyle=1;" value="5.1 Load Operational Data" vertex="1">
+          <mxGeometry height="92" width="255" x="380" y="1545" as="geometry" />
+        </mxCell>
+        <mxCell id="85" parent="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=14;fillColor=#e5f0ee;strokeColor=#2f6f69;fontColor=#193b3a;fontSize=16;fontStyle=1;" value="5.2 Filter and Generate Reports" vertex="1">
+          <mxGeometry height="92" width="255" x="735" y="1545" as="geometry" />
+        </mxCell>
+        <mxCell id="86" parent="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=14;fillColor=#e5f0ee;strokeColor=#2f6f69;fontColor=#193b3a;fontSize=16;fontStyle=1;" value="5.3 Derive Dashboard and Updates" vertex="1">
+          <mxGeometry height="92" width="255" x="1090" y="1545" as="geometry" />
+        </mxCell>
+        <mxCell id="87" parent="1" style="html=1;whiteSpace=wrap;shape=datastore;fillColor=#e8f1f0;strokeColor=#557774;fontColor=#193b3a;fontSize=14;fontStyle=0;" value="D2  Profiles" vertex="1">
+          <mxGeometry height="42" width="410" x="1570" y="1503" as="geometry" />
+        </mxCell>
+        <mxCell id="88" parent="1" style="html=1;whiteSpace=wrap;shape=datastore;fillColor=#e8f1f0;strokeColor=#557774;fontColor=#193b3a;fontSize=14;fontStyle=0;" value="D3  Books" vertex="1">
+          <mxGeometry height="42" width="410" x="1570" y="1551" as="geometry" />
+        </mxCell>
+        <mxCell id="89" parent="1" style="html=1;whiteSpace=wrap;shape=datastore;fillColor=#e8f1f0;strokeColor=#557774;fontColor=#193b3a;fontSize=14;fontStyle=0;" value="D4  Book Copies" vertex="1">
+          <mxGeometry height="42" width="410" x="1570" y="1599" as="geometry" />
+        </mxCell>
+        <mxCell id="90" parent="1" style="html=1;whiteSpace=wrap;shape=datastore;fillColor=#e8f1f0;strokeColor=#557774;fontColor=#193b3a;fontSize=14;fontStyle=0;" value="D5  Categories" vertex="1">
+          <mxGeometry height="42" width="410" x="1570" y="1647" as="geometry" />
+        </mxCell>
+        <mxCell id="91" parent="1" style="html=1;whiteSpace=wrap;shape=datastore;fillColor=#e8f1f0;strokeColor=#557774;fontColor=#193b3a;fontSize=14;fontStyle=0;" value="D6  Borrowings" vertex="1">
+          <mxGeometry height="42" width="410" x="1570" y="1695" as="geometry" />
+        </mxCell>
+        <mxCell id="92" parent="1" style="html=1;whiteSpace=wrap;shape=datastore;fillColor=#e8f1f0;strokeColor=#557774;fontColor=#193b3a;fontSize=14;fontStyle=0;" value="D8  Fines" vertex="1">
+          <mxGeometry height="42" width="410" x="1570" y="1743" as="geometry" />
+        </mxCell>
+        <mxCell id="93" edge="1" parent="1" source="83" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="84" value="Report / dashboard request">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="94" edge="1" parent="1" source="84" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="85" value="Loaded library records">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="95" edge="1" parent="1" source="85" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="86" value="Filtered report measures">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="96" edge="1" parent="1" source="87" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="84" value="Member records">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="97" edge="1" parent="1" source="88" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="84" value="Book records">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="98" edge="1" parent="1" source="89" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="84" value="Copy counts / availability">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="99" edge="1" parent="1" source="90" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="84" value="Category groups">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="100" edge="1" parent="1" source="84" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="91" value="Borrowing / return activity">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="101" edge="1" parent="1" source="92" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="84" value="Fine amounts">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="102" edge="1" parent="1" source="85" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="83" value="Report rows / CSV export">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="103" edge="1" parent="1" source="86" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52716f;strokeWidth=1.5;endArrow=classic;endFill=1;fontSize=11;fontColor=#344e4c;labelBackgroundColor=#f7f9f8;" target="83" value="Dashboard metrics / derived updates">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="104" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;fontStyle=0;fontColor=#526566;" value="Dashboard updates are derived in the UI; no notification store or delivery service exists." vertex="1">
+          <mxGeometry height="21" width="900" x="380" y="1670" as="geometry" />
+        </mxCell>
+        <mxCell id="105" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;fontStyle=0;fontColor=#526566;" value="Notation: rectangle = external entity • rounded rectangle = process • open-sided shape = data store • arrows = labeled data flows" vertex="1">
+          <mxGeometry height="22" width="900" x="50" y="1858" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -62,7 +62,7 @@ function AdminNotifications() {
           id: `member-${latestMember.id}`,
           kind: "Member",
           title: "New member registration",
-          detail: `${latestMember.fullName} joined ${latestMember.department}.`,
+          detail: `${latestMember.fullName} joined the library community.`,
           date: latestMember.joinedAt,
           icon: "users",
           href: `/admin/members/${latestMember.id}`,

@@ -64,7 +64,6 @@ function AdminMemberDetails() {
         </div>
         <div className="admin-member-profile__contact">
           <span><Icon name="mail" size={15} /> {member.email}</span>
-          <span><Icon name="user" size={15} /> {member.department || "Department not recorded"}</span>
           <span><Icon name="activity" size={15} /> {member.phone || "Phone not provided"}</span>
         </div>
       </section>

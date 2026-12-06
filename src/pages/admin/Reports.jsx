@@ -74,7 +74,6 @@ function Reports() {
         ? members.filter((member) => member.joinedAt >= fromDate && member.joinedAt <= toDate).map((member) => ({
             id: member.id,
             first: member.fullName,
-            second: member.department,
             date: formatDate(member.joinedAt),
             status: member.status,
           }))
@@ -89,14 +88,12 @@ function Reports() {
           }));
 
   function exportCsv() {
-    const header = ["Record", "Member or title", "Book or author", "Date", "Status"];
-    const rows = currentReport.map((row) => [
-      row.id,
-      row.first,
-      row.second,
-      row.date,
-      row.status,
-    ]);
+    const header = reportType === "Member activity"
+      ? ["Record", "Member", "Date", "Status"]
+      : ["Record", "Member or title", "Book or author", "Date", "Status"];
+    const rows = currentReport.map((row) => reportType === "Member activity"
+      ? [row.id, row.first, row.date, row.status]
+      : [row.id, row.first, row.second, row.date, row.status]);
     const csv = [header, ...rows]
       .map((row) => row.map((field) => `"${String(field).replaceAll('"', '""')}"`).join(","))
       .join("\r\n");
@@ -180,10 +177,10 @@ function Reports() {
           <div className="admin-panel__heading"><div><span className="admin-eyebrow">REPORT DATA</span><h3>{reportType}</h3></div><span className="admin-panel__period">{currentReport.length} rows</span></div>
           <div className="admin-table-wrap">
             <table className="admin-table">
-              <thead><tr><th>Record / title</th><th>Member / author</th><th>Date</th><th>Status / inventory</th><th /></tr></thead>
+              <thead><tr><th>{reportType === "Member activity" ? "Member" : "Record / title"}</th>{reportType !== "Member activity" && <th>Member / author</th>}<th>Date</th><th>Status / inventory</th><th /></tr></thead>
               <tbody>
                 {currentReport.map((row) => (
-                  <tr key={row.id}><td>{row.first}</td><td>{row.second}</td><td>{row.date}</td><td>{reportType === "Book inventory" || reportType === "Member activity" ? <span>{row.status}</span> : <AdminStatus status={row.status}>{row.status}</AdminStatus>}</td><td>{row.id.startsWith("LN-") ? <Link className="admin-action-button" aria-label={`View ${row.id}`} to={`/admin/borrowing/${row.id}`}><Icon name="eye" size={14} /></Link> : null}</td></tr>
+                  <tr key={row.id}><td>{row.first}</td>{reportType !== "Member activity" && <td>{row.second}</td>}<td>{row.date}</td><td>{reportType === "Book inventory" || reportType === "Member activity" ? <span>{row.status}</span> : <AdminStatus status={row.status}>{row.status}</AdminStatus>}</td><td>{row.id.startsWith("LN-") ? <Link className="admin-action-button" aria-label={`View ${row.id}`} to={`/admin/borrowing/${row.id}`}><Icon name="eye" size={14} /></Link> : null}</td></tr>
                 ))}
               </tbody>
             </table>
