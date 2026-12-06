@@ -9,29 +9,26 @@ import {
   AdminStatus,
 } from "../../components/admin/AdminUI";
 import Icon from "../../components/Icon";
-import Modal from "../../components/Modal";
 import { useAdmin } from "../../context/useAdmin";
 import { formatDate } from "../../utils/date";
 
 const PAGE_SIZE = 7;
 
 function ManageMembers() {
-  const { members, loans, activeLoans, saveMember, deleteMember } = useAdmin();
+  const { members, loans, activeLoans, saveMember } = useAdmin();
   const [searchParams, setSearchParams] = useSearchParams();
   const [statusFilter, setStatusFilter] = useState("All members");
   const [sort, setSort] = useState("name");
   const [page, setPage] = useState(1);
   const [memberForm, setMemberForm] = useState(null);
-  const [deleteTarget, setDeleteTarget] = useState(null);
   const [feedback, setFeedback] = useState("");
   const query = searchParams.get("search") ?? "";
-  const formOpen = memberForm !== null || searchParams.get("new") === "1";
 
   const visibleMembers = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return members
       .filter((member) => {
-        const matchesSearch = `${member.fullName} ${member.email} ${member.id} ${member.department}`
+        const matchesSearch = `${member.fullName} ${member.email} ${member.id}`
           .toLowerCase()
           .includes(needle);
         const matchesStatus =
@@ -55,36 +52,20 @@ function ManageMembers() {
     const next = new URLSearchParams(searchParams);
     if (value) next.set("search", value);
     else next.delete("search");
-    next.delete("new");
     setSearchParams(next, { replace: true });
     setPage(1);
   }
 
   function closeForm() {
     setMemberForm(null);
-    if (searchParams.has("new")) {
-      const next = new URLSearchParams(searchParams);
-      next.delete("new");
-      setSearchParams(next, { replace: true });
-    }
   }
 
   async function submitMember(member) {
     const result = await saveMember(member);
     if (result?.ok === false) return result;
-    setFeedback(member.id ? "Member profile updated." : "Member account created.");
+    setFeedback("Member profile updated.");
     closeForm();
     return result;
-  }
-
-  function confirmDelete() {
-    const result = deleteMember(deleteTarget.id);
-    setFeedback(
-      result.ok
-        ? `${deleteTarget.fullName} was removed from the member directory.`
-        : result.message,
-    );
-    setDeleteTarget(null);
   }
 
   return (
@@ -93,11 +74,6 @@ function ManageMembers() {
         description="A welcoming community starts with thoughtful member support."
         eyebrow="COMMUNITY DIRECTORY"
         title="Member management"
-        action={
-          <button className="admin-button admin-button--primary" onClick={() => setMemberForm({})} type="button">
-            <Icon name="plus" size={16} /> Add new member
-          </button>
-        }
       />
       {feedback && (
         <div className={`admin-flash${feedback.includes("can't") || feedback.includes("cannot") ? " admin-flash--warning" : ""}`} role="status">
@@ -154,7 +130,6 @@ function ManageMembers() {
                       <div className="admin-row-actions">
                         <Link aria-label={`View ${member.fullName}`} className="admin-action-button" title="View member" to={`/admin/members/${member.id}`}><Icon name="eye" size={15} /></Link>
                         <button aria-label={`Edit ${member.fullName}`} className="admin-action-button" onClick={() => setMemberForm(member)} title="Edit member" type="button"><Icon name="edit" size={15} /></button>
-                        <button aria-label={`Delete ${member.fullName}`} className="admin-action-button admin-action-button--danger" onClick={() => setDeleteTarget(member)} title="Delete member" type="button"><Icon name="trash" size={15} /></button>
                       </div>
                     </td>
                   </tr>
@@ -172,31 +147,12 @@ function ManageMembers() {
         </div>
         <AdminPagination page={currentPage} pages={pages} pageSize={PAGE_SIZE} total={visibleMembers.length} onChange={setPage} />
       </section>
-      {formOpen && (
+      {memberForm && (
         <AdminMemberForm
-          member={memberForm?.id ? memberForm : undefined}
+          member={memberForm}
           onClose={closeForm}
           onSave={submitMember}
         />
-      )}
-      {deleteTarget && (
-        <Modal
-          className="admin-confirm-modal"
-          footer={(
-            <>
-              <button className="admin-button admin-button--quiet" onClick={() => setDeleteTarget(null)} type="button">Keep member</button>
-              <button className="admin-button admin-button--danger" onClick={confirmDelete} type="button"><Icon name="trash" size={15} /> Delete member</button>
-            </>
-          )}
-          onClose={() => setDeleteTarget(null)}
-          title="Remove this member?"
-        >
-          <div className="admin-confirm-content">
-            <span className="admin-confirm-icon"><Icon name="warning" size={21} /></span>
-            <p><strong>{deleteTarget.fullName}</strong> and their directory profile will be removed. Borrowing records are kept for reporting.</p>
-            {activeLoans.some((loan) => loan.memberId === deleteTarget.id) && <span className="admin-inline-warning">This member has active books on loan. Return them before deleting the account.</span>}
-          </div>
-        </Modal>
       )}
     </div>
   );

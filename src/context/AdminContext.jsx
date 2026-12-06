@@ -119,7 +119,6 @@ export function AdminProvider({ children }) {
     } catch (saveError) { return { ok: false, message: saveError.message }; }
   }
   function toggleMemberStatus() { return { ok: false, message: "Account suspension is not represented in the current database schema." }; }
-  function deleteMember() { return { ok: false, message: "Member deletion must be performed through Supabase Auth so the login and profile stay consistent." }; }
   async function markReturned(id) {
     try {
       const loan = loans.find((entry) => entry.id === id);
@@ -136,7 +135,7 @@ export function AdminProvider({ children }) {
     admin, books, categories, members, loans, fines, activeLoans, loading, error,
     finePerDay: 0, signInAdmin, signOutAdmin, adoptAuthUser, updateAdmin,
     changeAdminPassword, availableCopies, saveBook, deleteBook, saveMember,
-    saveCategory, deleteCategory, toggleMemberStatus, deleteMember, markReturned,
+    saveCategory, deleteCategory, toggleMemberStatus, markReturned,
     reload: () => reload(admin),
   };
   return <AdminContext.Provider value={value}>{children}</AdminContext.Provider>;

@@ -105,7 +105,7 @@ function AdminDashboard() {
         <AdminStatCard label="Total books" value={totalCopies.toLocaleString()} icon="books" change={`${books.length} unique titles`} tone="teal" />
         <AdminStatCard label="Available books" value={availableCount.toLocaleString()} icon="bookmark" change={`${totalCopies ? 100 - borrowedPercent : 0}% of collection`} tone="mint" />
         <AdminStatCard label="Borrowed books" value={borrowedCount} icon="history" change={`${borrowedPercent}% currently in circulation`} tone="lavender" />
-        <AdminStatCard label="Total members" value={members.length} icon="users" change="Across all departments" tone="blue" />
+        <AdminStatCard label="Total members" value={members.length} icon="users" change="Registered members" tone="blue" />
         <AdminStatCard label="Overdue books" value={overdueLoans.length} icon="warning" change={overdueLoans.length ? "Needs your attention" : "All clear today"} tone="rose" />
         <AdminStatCard label="Pending returns" value={pendingReturns.length} icon="calendar" change="Due within 3 days" tone="sand" />
       </div>
@@ -258,7 +258,6 @@ function AdminDashboard() {
           <span className="admin-eyebrow">SHORTCUTS</span>
           <h3>Quick actions</h3>
           <Link to="/admin/books?new=1"><span><Icon name="plus" size={16} /></span><strong>Add a new book</strong><Icon name="chevron" size={14} /></Link>
-          <Link to="/admin/members?new=1"><span><Icon name="users" size={16} /></span><strong>Add a new member</strong><Icon name="chevron" size={14} /></Link>
           <Link to="/admin/borrowing"><span><Icon name="history" size={16} /></span><strong>View borrowing records</strong><Icon name="chevron" size={14} /></Link>
           <Link to="/admin/returns"><span><Icon name="return" size={16} /></span><strong>Manage returns</strong><Icon name="chevron" size={14} /></Link>
         </section>

@@ -13,7 +13,6 @@ function AdminMemberForm({ member, onClose, onSave }) {
       id: member?.id,
       fullName: String(form.get("fullName")).trim(),
       email: String(form.get("email")).trim(),
-      department: String(form.get("department")).trim(),
       phone: String(form.get("phone")).trim(),
       status: member?.status ?? "Active",
     });
@@ -25,7 +24,7 @@ function AdminMemberForm({ member, onClose, onSave }) {
     <Modal
       className="admin-form-modal admin-member-form-modal"
       onClose={onClose}
-      title={member ? "Edit member profile" : "Add a new member"}
+      title="Edit member profile"
       footer={null}
     >
       <form className="admin-form" onSubmit={submit}>
@@ -38,10 +37,6 @@ function AdminMemberForm({ member, onClose, onSave }) {
           <label className="admin-field admin-field--wide">
             <span>Email address</span>
             <input autoComplete="email" defaultValue={member?.email ?? ""} name="email" required type="email" readOnly={Boolean(member?.id)} />
-          </label>
-          <label className="admin-field">
-            <span>Department</span>
-            <input defaultValue={member?.department ?? ""} name="department" required disabled={Boolean(member?.id)} />
           </label>
           <label className="admin-field">
             <span>Phone number</span>
