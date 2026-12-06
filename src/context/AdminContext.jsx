@@ -5,7 +5,7 @@ import { AdminContext } from "./adminContextValue";
 const staffRole = (profile) => ["admin", "librarian"].includes(profile?.role);
 const toAdmin = (profile) => profile ? {
   id: profile.id, fullName: profile.full_name, email: profile.email,
-  phone: profile.phone || "", role: profile.role,
+  role: profile.role,
 } : null;
 
 export function AdminProvider({ children }) {
@@ -68,7 +68,7 @@ export function AdminProvider({ children }) {
   function signOutAdmin() { clearSession(); setAdmin(null); setBooks([]); setCategories([]); setMembers([]); setLoans([]); setFines([]); }
   function adoptAuthUser(profile) { setAdmin(staffRole(profile) ? toAdmin(profile) : null); }
   async function updateAdmin(changes) {
-    try { const profile = await api.updateProfile({ full_name: changes.fullName, phone: changes.phone }); setAdmin(toAdmin(profile)); return true; }
+    try { const profile = await api.updateProfile({ full_name: changes.fullName }); setAdmin(toAdmin(profile)); return true; }
     catch (updateError) { setError(updateError.message); return false; }
   }
   function changeAdminPassword() {
@@ -114,7 +114,7 @@ export function AdminProvider({ children }) {
   async function saveMember(member) {
     if (!member.id) return { ok: false, message: "New accounts must be registered through the member sign-up flow so Supabase Auth can create their login." };
     try {
-      await api.updateMember(member.id, { full_name: member.fullName, phone: member.phone });
+      await api.updateMember(member.id, { full_name: member.fullName });
       await reload(admin); return member;
     } catch (saveError) { return { ok: false, message: saveError.message }; }
   }

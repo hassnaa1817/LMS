@@ -13,7 +13,6 @@ function AdminMemberForm({ member, onClose, onSave }) {
       id: member?.id,
       fullName: String(form.get("fullName")).trim(),
       email: String(form.get("email")).trim(),
-      phone: String(form.get("phone")).trim(),
       status: member?.status ?? "Active",
     });
     if (result?.ok === false) setError(result.message);
@@ -37,10 +36,6 @@ function AdminMemberForm({ member, onClose, onSave }) {
           <label className="admin-field admin-field--wide">
             <span>Email address</span>
             <input autoComplete="email" defaultValue={member?.email ?? ""} name="email" required type="email" readOnly={Boolean(member?.id)} />
-          </label>
-          <label className="admin-field">
-            <span>Phone number</span>
-            <input autoComplete="tel" defaultValue={member?.phone ?? ""} name="phone" />
           </label>
         </div>
         <div className="admin-form__footer">
